@@ -2,11 +2,9 @@
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// Vercel, derleme sırasında projenin kalıcı adresini ortam değişkeniyle veriyor. Özel alan
-// adı bağlandığında canonical, site haritası ve Open Graph adresleri kendiliğinden ona geçer.
-const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
-const SITE_URL =
-  process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "https://bilgin.vercel.app");
+// Sitenin kalıcı adresi: canonical, site haritası ve Open Graph adresleri buradan üretiliyor.
+// Özel alan adına geçildiğinde yalnızca bunu değiştirmek yeterli.
+const SITE_URL = process.env.SITE_URL ?? "https://bilgin-web.vercel.app";
 
 export default defineConfig({
   site: SITE_URL,

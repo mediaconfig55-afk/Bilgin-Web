@@ -2,7 +2,7 @@
 
 Emre Bilgin'in kişisel sitesi. Astro ile kuruldu, Vercel'de yayınlanıyor.
 
-**Yayında:** https://bilgin.vercel.app/
+**Yayında:** https://bilgin-web.vercel.app/
 
 ## Site nasıl kurulu
 
@@ -62,8 +62,9 @@ bağlantıları kontrol ediliyor. Kırık bir bağlantı varsa derleme kırmız�
 
 ## Alan adı değiştirmek
 
-Alan adını Vercel'de projeye bağlamak yeterli. Canonical, site haritası ve paylaşım adresleri
-bir sonraki derlemede yeni adrese geçiyor (`astro.config.mjs`).
+Alan adını Vercel'de projeye bağla, sonra `astro.config.mjs` içindeki `SITE_URL` değerini
+değiştir. Canonical, site haritası ve paylaşım adresleri oradan üretiliyor. Eski adresi yenisine
+yönlendirmek için `vercel.json` içindeki `redirects` bölümüne bak.
 
 ## Tasarım
 
