@@ -17,6 +17,8 @@ interface Props {
   updated?: Date;
   noindex?: boolean;
   schema?: JsonLd;
+  /** Sayfa kobalt sahneyle mi açılıyor? */
+  onStage?: boolean;
 }
 
 const {
@@ -29,6 +31,7 @@ const {
   updated,
   noindex = false,
   schema,
+  onStage = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
@@ -47,13 +50,11 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\\u003c") : null;
     {!noindex && <link rel="canonical" href={canonical} />}
     <meta name="robots" content={robots} />
     <meta name="author" content={site.name} />
-    <meta name="theme-color" content="#fcfcfd" />
+    <meta name="theme-color" content={onStage ? "#1c3fbf" : "#ffffff"} />
     <meta name="format-detection" content="telephone=no" />
-    {
-      site.googleSiteVerification && (
-        <meta name="google-site-verification" content={site.googleSiteVerification} />
-      )
-    }
+    {site.googleSiteVerification && (
+      <meta name="google-site-verification" content={site.googleSiteVerification} />
+    )}
 
     <link rel="icon" href={url("/favicon.ico")} sizes="32x32" />
     <link rel="icon" href={url("/favicon.svg")} type="image/svg+xml" />
@@ -61,7 +62,7 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\\u003c") : null;
     <link rel="manifest" href={url("/site.webmanifest")} />
     <link rel="sitemap" href={url("/sitemap-index.xml")} />
 
-    <Font cssVariable="--font-schibsted" preload />
+    <Font cssVariable="--font-funnel" preload={[{ weight: 600 }]} />
     <Font cssVariable="--font-instrument" preload={[{ weight: 400 }]} />
 
     <meta property="og:type" content={type} />
@@ -82,11 +83,12 @@ const jsonLd = schema ? JSON.stringify(schema).replace(/</g, "\\u003c") : null;
     <meta name="twitter:image" content={ogImage} />
 
     {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
-    <script is:inline>document.documentElement.classList.add("js");</script>
   </head>
   <body>
-    <a class="skip-link" href="#icerik">İçeriğe geç</a>
-    <Header />
+    <a class="skip-link" href="#icerik">
+      İçeriğe geç
+    </a>
+    <Header onStage={onStage} />
     <main id="icerik" tabindex="-1">
       <slot />
     </main>

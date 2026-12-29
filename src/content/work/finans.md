@@ -3,6 +3,7 @@ title: Finans
 short: Gelir ve gider takibi
 tagline: Gelir, gider, taksit ve borç takibi. Hesap istemiyor, veriyi yalnızca telefonda tutuyor.
 description: Finans, gelir-gider, taksit ve borç takibi yapan, verileri yalnızca telefonda saklayan Android uygulaması. Play reddinden sonra yeniden kurulan açılış akışıyla.
+tone: "#cfc5f6"
 kind: android
 category: Finans
 year: 2026
@@ -34,8 +35,6 @@ shots:
     alt: Finans istatistik ekranı. Şubat 2026 giderlerinin kategorilere göre halka grafiği.
     caption: İstatistik
     frame: phone
-services:
-  - /android-uygulama-gelistirme/
 ---
 
 ## Ne işe yarıyor

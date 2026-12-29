@@ -3,6 +3,7 @@ title: HatırLat
 short: Hatırlatıcı ve fatura takibi
 tagline: İlaç, fatura, doğum günü ve namaz vakti hatırlatıcısı. İnternetsiz çalışıyor, hesap istemiyor.
 description: HatırLat, faturaları, ilaç saatlerini ve namaz vakitlerini tek yerde toplayan, internetsiz çalışan Android hatırlatıcı. Tasarım, geliştirme ve Google Play yayını.
+tone: "#d3ec8c"
 kind: android
 category: Hatırlatıcı ve ajanda
 year: 2026
@@ -22,6 +23,7 @@ packageName: com.hatirlat.app
 monetization: Ücretsiz, reklamlı; HatırLat Pro aylık, yıllık ya da ömür boyu
 playUrl: https://play.google.com/store/apps/details?id=com.hatirlat.app
 icon: ../../assets/work/hatirlat/icon.png
+screen: ../../assets/work/hatirlat/ekran.jpg
 cover: ../../assets/work/hatirlat/feature.jpg
 coverAlt: HatırLat’ın Google Play öne çıkan görseli. Koyu zemin üzerinde "Hiçbir şeyi unutma." başlığı ve uygulamanın Bugün ekranı.
 coverFrame: wide
@@ -42,8 +44,6 @@ shots:
     alt: HatırLat namaz vakitleri ekranı. İstanbul için günün vakitleri ve öğle vaktine kalan süre.
     caption: Namaz vakitleri
     frame: phone
-services:
-  - /android-uygulama-gelistirme/
 ---
 
 ## Çıkış noktası

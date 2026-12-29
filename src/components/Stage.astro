@@ -1,0 +1,232 @@
+---
+// Ana sayfa sahnesi: gerçek işler, derinliği olan bir vitrinde.
+import { getCollection } from "astro:content";
+import Device from "./Device.astro";
+import { url } from "../lib/url";
+
+const work = await getCollection("work");
+const pick = (id: string) => {
+  const entry = work.find((e) => e.id === id);
+  if (!entry) throw new Error(`Sahnedeki proje bulunamadı: ${id}`);
+  return entry;
+};
+
+const items = [
+  { id: "ikon-klima", slot: "arka-sol" },
+  { id: "majka-artisan", slot: "arka-sag" },
+  { id: "defne-organizasyon", slot: "orta" },
+  { id: "ayik-sofor", slot: "on-sol" },
+  { id: "finans", slot: "on-sag" },
+].map(({ id, slot }) => ({ entry: pick(id), slot }));
+---
+
+<div class="stage" data-stage>
+  <ul class="stage__scene" role="list">
+    {items.map(({ entry, slot }, i) => {
+      const phone = entry.data.kind === "android";
+      return (
+        <li class:list={["item", `item--${slot}`]} style={`--i:${i}`}>
+          <a
+            href={url(`/isler/${entry.id}/`)}
+            aria-label={`${entry.data.title}: ${entry.data.short}`}
+          >
+            <Device
+              src={entry.data.screen ?? entry.data.cover!}
+              alt=""
+              kind={phone ? "phone" : "browser"}
+              label={entry.data.title}
+              eager={slot === "orta"}
+              sizes={phone ? "(min-width: 48rem) 12rem, 30vw" : "(min-width: 48rem) 40rem, 80vw"}
+            />
+          </a>
+        </li>
+      );
+    })}
+  </ul>
+</div>
+
+<style>
+  .stage {
+    position: relative;
+    max-width: 84rem;
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+    perspective: 1500px;
+    perspective-origin: 50% 30%;
+  }
+
+  .stage__scene {
+    position: relative;
+    aspect-ratio: 16 / 7.4;
+    transform-style: preserve-3d;
+    will-change: transform;
+  }
+
+  .item {
+    position: absolute;
+    transform: var(--rest);
+    animation: yerles var(--dur-stage) var(--ease-out) backwards;
+    animation-delay: calc(var(--i) * 80ms);
+  }
+
+  .item a {
+    display: block;
+    transition: scale var(--dur-short) var(--ease-out);
+  }
+
+  .item a:focus-visible {
+    outline-offset: 6px;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .item a:hover {
+      scale: 1.025;
+    }
+  }
+
+  .item--orta {
+    --rest: translateZ(0);
+    left: 24%;
+    top: 0;
+    width: 52%;
+  }
+
+  .item--arka-sol {
+    --rest: translateZ(-160px) rotateY(16deg);
+    left: -3%;
+    top: 13%;
+    width: 42%;
+  }
+
+  .item--arka-sag {
+    --rest: translateZ(-160px) rotateY(-16deg);
+    right: -3%;
+    top: 13%;
+    width: 42%;
+  }
+
+  .item--on-sol {
+    --rest: translateZ(110px) rotateY(10deg);
+    left: 16%;
+    top: 21%;
+    width: 13.5%;
+  }
+
+  .item--on-sag {
+    --rest: translateZ(110px) rotateY(-10deg);
+    right: 16%;
+    top: 21%;
+    width: 13.5%;
+  }
+
+  /* Parçalar arkadan öne gelip yerine oturuyor. */
+  @keyframes yerles {
+    from {
+      opacity: 0;
+      transform: translate3d(0, 28%, -420px) rotateX(18deg);
+    }
+  }
+
+  @media (max-width: 47.99rem) {
+    .stage__scene {
+      aspect-ratio: 1 / 1.02;
+    }
+
+    .item--arka-sol,
+    .item--arka-sag {
+      display: none;
+    }
+
+    .item--orta {
+      left: 0;
+      width: 100%;
+    }
+
+    .item--on-sol {
+      --rest: translateZ(40px) rotateY(8deg);
+      left: 8%;
+      top: 34%;
+      width: 31%;
+    }
+
+    .item--on-sag {
+      --rest: translateZ(40px) rotateY(-8deg);
+      right: 8%;
+      top: 42%;
+      width: 31%;
+    }
+  }
+
+  /* Kaydırınca telefonlar öne, arkadaki siteler yanlara açılıyor. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) and (min-width: 48rem) {
+      .item {
+        animation:
+          yerles var(--dur-stage) var(--ease-out) calc(var(--i) * 80ms) backwards,
+          acil linear both;
+        animation-timeline: auto, scroll();
+        animation-range:
+          normal,
+          0 90vh;
+      }
+
+      .item--arka-sol {
+        --go: -5% 6%;
+      }
+
+      .item--arka-sag {
+        --go: 5% 6%;
+      }
+
+      .item--on-sol {
+        --go: -28% -9%;
+      }
+
+      .item--on-sag {
+        --go: 28% -9%;
+      }
+    }
+  }
+
+  @keyframes acil {
+    to {
+      translate: var(--go, 0 0);
+    }
+  }
+</style>
+
+<script>
+  // İmleç sahneyi hafifçe çeviriyor. Yalnızca fare olan cihazlarda, sahne görünürken çalışır.
+  const stage = document.querySelector<HTMLElement>("[data-stage]");
+  const scene = stage?.firstElementChild as HTMLElement | null;
+  const allowed = matchMedia(
+    "(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)",
+  );
+
+  if (stage && scene && allowed.matches) {
+    const area = stage.closest("section") ?? stage;
+    let targetX = 0;
+    let targetY = 0;
+    let x = 0;
+    let y = 0;
+    let frame = 0;
+
+    const tick = () => {
+      x += (targetX - x) * 0.08;
+      y += (targetY - y) * 0.08;
+      scene.style.transform = `rotateX(${(-y * 3).toFixed(3)}deg) rotateY(${(x * 5).toFixed(3)}deg)`;
+      const moving = Math.abs(targetX - x) + Math.abs(targetY - y) > 0.002;
+      frame = moving ? requestAnimationFrame(tick) : 0;
+    };
+    const aim = (nextX: number, nextY: number) => {
+      targetX = nextX;
+      targetY = nextY;
+      if (!frame) frame = requestAnimationFrame(tick);
+    };
+
+    area.addEventListener("pointermove", (event) => {
+      aim((event.clientX / innerWidth) * 2 - 1, (event.clientY / innerHeight) * 2 - 1);
+    });
+    area.addEventListener("pointerleave", () => aim(0, 0));
+  }
+</script>

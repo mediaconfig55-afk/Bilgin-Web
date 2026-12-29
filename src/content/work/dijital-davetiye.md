@@ -3,6 +3,7 @@ title: Dijital Davetiye
 short: QR kodlu düğün davetiyesi
 tagline: QR kodlu düğün davetiyesi. Katılım bildirimi, anı defteri ve misafirlerin yüklediği ortak fotoğraf galerisi.
 description: Next.js ve Supabase ile geliştirdiğim QR kodlu dijital düğün davetiyesi. Katılım bildirimi, anı defteri, IBAN hediye kartları ve misafir fotoğrafları.
+tone: "#efdfb4"
 kind: web
 category: Etkinlik
 year: 2026
@@ -31,8 +32,6 @@ shots:
     alt: Örnek davetiyedeki geri sayım bölümü. Gün, saat, dakika ve saniye kutuları.
     caption: Geri sayım
     frame: phone
-services:
-  - /web-sitesi-tasarimi/
 ---
 
 ## Fikir

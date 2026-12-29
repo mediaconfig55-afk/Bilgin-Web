@@ -1,119 +1,112 @@
 ---
-// Ft4 — künye. Sıkı bir bilgi bloğu; dört sütunluk bağlantı çiftliği yok.
-import { site, whatsappUrl } from "../data/site";
+import { footerNav, site, whatsappUrl } from "../data/site";
 import { url } from "../lib/url";
 ---
 
-<footer class="foot">
+<footer class="foot on-stage">
   <div class="wrap">
-    <div class="foot__top">
-      <p class="foot__say">Aklındaki işi konuşalım.</p>
+    <p class="foot__say">Aklındaki işi konuşalım.</p>
+    <div class="actions foot__act">
       <a class="btn" href={whatsappUrl()}>
-        WhatsApp’tan yaz <span class="arrow" aria-hidden="true">→</span>
+        WhatsApp’tan yaz
+      </a>
+      <a class="btn btn--line tnum" href={`tel:${site.phone}`}>
+        {site.phoneDisplay}
       </a>
     </div>
 
-    <dl class="colophon">
-      <div>
-        <dt>Telefon</dt>
-        <dd><a class="tnum" href={`tel:${site.phone}`}>{site.phoneDisplay}</a></dd>
-      </div>
-      <div>
-        <dt>E-posta</dt>
-        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
-      </div>
-      <div>
-        <dt>Konum</dt>
-        <dd>{site.city}, {site.country}</dd>
-      </div>
-      <div>
-        <dt>Google Play</dt>
-        <dd><a href={site.playDeveloper.url}>{site.playDeveloper.name}</a></dd>
-      </div>
-    </dl>
+    <div class="foot__grid">
+      {footerNav.map((group) => (
+        <nav aria-label={group.title}>
+          <h2>{group.title}</h2>
+          <ul role="list">
+            {group.links.map((link) => (
+              <li>
+                <a href={url(link.href)}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      ))}
+      <address>
+        <h2>İletişim</h2>
+        <ul role="list">
+          <li>
+            {site.city}, {site.country}
+          </li>
+          <li>
+            <a href={`mailto:${site.email}`}>{site.email}</a>
+          </li>
+          <li>
+            <a href={site.playDeveloper.url}>Google Play: {site.playDeveloper.name}</a>
+          </li>
+        </ul>
+      </address>
+    </div>
 
     <p class="foot__meta">
-      <span>© {new Date().getFullYear()} {site.name}</span>
-      <a href={url("/isler/")}>İşler</a>
-      <a href={url("/iletisim/")}>İletişim</a>
-      <a href={url("/gizlilik/")}>Gizlilik</a>
+      © {new Date().getFullYear()} {site.name}
     </p>
   </div>
 </footer>
 
 <style>
   .foot {
-    border-top: var(--rule-hair) solid var(--color-line);
-    background: var(--color-paper-2);
-    padding-block: var(--space-2xl) var(--space-lg);
-  }
-
-  .foot__top {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-lg);
-    padding-bottom: var(--space-xl);
+    padding-block: var(--section-gap) var(--space-xl);
   }
 
   .foot__say {
     font-family: var(--font-display);
     font-weight: 600;
-    font-size: var(--text-xl);
-    line-height: 1.2;
-    letter-spacing: var(--tracking-heading);
+    font-size: clamp(2.75rem, 1.2rem + 6.8vw, 8rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
   }
 
-  .colophon {
+  .foot__act {
+    margin-top: var(--space-xl);
+  }
+
+  .foot__grid {
     display: grid;
-    gap: var(--space-lg) var(--space-xl);
-    padding-block: var(--space-lg);
-    border-top: var(--rule-hair) solid var(--color-line);
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
+    gap: var(--space-xl);
+    margin-top: var(--section-gap);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--color-stage-line);
   }
 
-  .colophon dt {
-    font-size: var(--text-xs);
-    color: var(--color-neutral);
+  .foot h2 {
+    font-size: var(--text-base);
+    letter-spacing: 0;
+    margin-bottom: var(--space-xs);
   }
 
-  .colophon dd {
-    margin: var(--space-3xs) 0 0;
+  address {
+    font-style: normal;
+  }
+
+  .foot li {
     font-size: var(--text-sm);
+    color: var(--color-on-stage-soft);
     overflow-wrap: anywhere;
   }
 
-  .colophon a {
-    text-decoration: none;
+  .foot li a {
+    display: inline-block;
+    padding-block: 0.3rem;
+    text-decoration-color: transparent;
   }
 
-  .colophon a:hover {
-    text-decoration: underline;
+  .foot li a:hover {
+    color: var(--color-on-stage);
+    text-decoration-color: currentColor;
   }
 
   .foot__meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs) var(--space-lg);
-    padding-top: var(--space-md);
-    border-top: var(--rule-hair) solid var(--color-line);
+    margin-top: var(--space-2xl);
     font-size: var(--text-xs);
-    color: var(--color-neutral);
-  }
-
-  .foot__meta a {
-    color: inherit;
-    text-decoration: none;
-    white-space: nowrap;
-  }
-
-  .foot__meta a:hover {
-    color: var(--color-accent);
-  }
-
-  @media (min-width: 40rem) {
-    .colophon {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-    }
+    color: var(--color-on-stage-soft);
   }
 </style>

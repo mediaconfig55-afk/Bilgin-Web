@@ -3,6 +3,7 @@ title: İkon Klima
 short: Klima ürün kataloğu
 tagline: Klima ve ısı pompası satan bir firma için ürün kataloğu sitesi.
 description: İkon Klima ve Isı Sistemleri için hazırladığım ürün kataloğu sitesi. Ürün grubu filtreleri, arama, ürün detay sayfaları ve telefona uygun tasarım.
+tone: "#bfd8f7"
 kind: web
 category: İklimlendirme
 year: 2026
@@ -29,8 +30,6 @@ shots:
     alt: İkon Klima ana sayfasının telefondaki görünümü.
     caption: Telefon görünümü
     frame: phone
-services:
-  - /web-sitesi-tasarimi/
 ---
 
 ## İş

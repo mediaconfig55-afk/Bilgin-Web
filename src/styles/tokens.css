@@ -1,46 +1,44 @@
 :root {
   color-scheme: light;
 
-  /* Zemin: saf beyaz değil, çok hafif soğuk kırık beyaz. Saf beyaz yassı durur. */
-  --color-paper: oklch(99% 0.002 250);
-  --color-paper-2: oklch(97.2% 0.004 250);
-  --color-paper-3: oklch(94.5% 0.006 250);
-  --color-line: oklch(89% 0.007 250);
-  --color-line-strong: oklch(76% 0.009 252);
+  /* Kobalt sahne: açılış ve kapanış. Koyu ekran görüntüleri bu zeminde parlıyor. */
+  --color-stage: oklch(43% 0.205 264);
+  --color-stage-deep: oklch(35% 0.17 265);
+  --color-on-stage: oklch(100% 0 0);
+  --color-on-stage-soft: oklch(90% 0.04 264);
+  --color-stage-line: oklch(100% 0 0 / 0.24);
 
-  --color-ink: oklch(22% 0.015 255);
-  --color-muted: oklch(44% 0.014 255);
-  /* 52%: 13 px metin için kâğıt üzerinde 5.3:1, paper-3 üzerinde 4.7:1. */
-  --color-neutral: oklch(52% 0.012 255);
+  --color-paper: oklch(100% 0 0);
+  --color-ice: oklch(96.4% 0.014 262);
+  --color-line: oklch(89% 0.018 262);
+  --color-line-strong: oklch(74% 0.03 262);
 
-  /* Tek vurgu: derin kurumsal mavi. İkinci bir renk yok. */
-  --color-accent: oklch(47% 0.135 252);
-  --color-accent-deep: oklch(40% 0.13 252);
-  --color-accent-wash: oklch(95% 0.028 252);
-  --color-focus: oklch(50% 0.15 252);
-  --color-on-accent: oklch(99% 0.002 250);
-  --color-shadow: oklch(22% 0.015 255 / 0.14);
+  --color-ink: oklch(23% 0.05 266);
+  --color-muted: oklch(44% 0.035 264);
+
+  --color-accent: var(--color-stage);
+  --color-accent-deep: var(--color-stage-deep);
+  --color-focus: oklch(55% 0.21 264);
+  --color-shadow: oklch(22% 0.08 266 / 0.3);
 
   /* Yazı tipleri (astro.config.mjs içindeki Fonts API ile indirilip barındırılıyor) */
-  --font-display: var(--font-schibsted);
+  --font-display: var(--font-funnel);
   --font-body: var(--font-instrument);
 
-  /* Tip ölçeği */
-  --text-xs: 0.8125rem;
-  --text-sm: 0.9375rem;
+  --text-xs: 0.875rem;
+  --text-sm: 0.9688rem;
   --text-base: 1.0625rem;
-  --text-md: 1.1875rem;
-  --text-lg: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
-  --text-xl: clamp(1.5rem, 1.3rem + 0.9vw, 2rem);
-  --text-2xl: clamp(1.875rem, 1.5rem + 1.6vw, 2.75rem);
-  --text-display: clamp(2.25rem, 1.7rem + 2.4vw, 3.75rem);
+  --text-md: clamp(1.125rem, 1.07rem + 0.25vw, 1.3125rem);
+  --text-lg: clamp(1.25rem, 1.17rem + 0.35vw, 1.5rem);
+  --text-xl: clamp(1.625rem, 1.4rem + 0.95vw, 2.25rem);
+  --text-2xl: clamp(2.125rem, 1.6rem + 2.2vw, 3.5rem);
+  --text-display: clamp(2.5rem, 1.55rem + 4.1vw, 5.25rem);
 
-  --leading-display: 1.06;
-  --leading-heading: 1.16;
-  --leading-body: 1.62;
-  --tracking-display: -0.024em;
-  --tracking-heading: -0.014em;
-  --tracking-label: 0.06em;
+  --leading-display: 1.03;
+  --leading-heading: 1.14;
+  --leading-body: 1.6;
+  --tracking-display: -0.032em;
+  --tracking-heading: -0.018em;
 
   /* Boşluk (4 pt tabanlı) */
   --space-3xs: 0.125rem;
@@ -52,32 +50,26 @@
   --space-xl: 2.5rem;
   --space-2xl: 4rem;
   --space-3xl: 6rem;
-  --space-4xl: 9rem;
 
-  /* Düzen */
-  --page-max: 72rem;
-  --gutter: clamp(1.25rem, 5vw, 4rem);
-  --measure: 64ch;
-  --section-gap: clamp(4rem, 3rem + 5vw, 7rem);
+  --page-max: 80rem;
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --measure: 66ch;
+  --section-gap: clamp(4.5rem, 3rem + 6vw, 9rem);
 
-  /* Çizgiler ve köşeler */
-  --rule-hair: 1px;
-  --rule-bold: 2px;
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 14px;
+  /* Köşeler nesnenin ölçeğine göre: düğme hap, ekran az, sahne geniş. */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-panel: clamp(18px, 2vw, 28px);
+  --radius-pill: 999px;
 
-  /* Katmanlar */
-  --z-base: 1;
-  --z-raised: 10;
   --z-sticky: 200;
   --z-modal: 400;
 
   /* Hareket */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --dur-micro: 120ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 140ms;
   --dur-short: 200ms;
-  --dur-long: 380ms;
+  --dur-morph: 700ms;
+  --dur-stage: 1100ms;
 }

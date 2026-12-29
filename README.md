@@ -1,19 +1,18 @@
 # Bilgin Web
 
-Emre Bilgin'in kişisel sitesi. Astro ile kuruldu, GitHub Pages'te yayınlanıyor.
+Emre Bilgin'in kişisel sitesi. Astro ile kuruldu, Vercel'de yayınlanıyor.
 
-**Yayında:** https://mediaconfig55-afk.github.io/Bilgin-Web/
+**Yayında:** https://bilgin.vercel.app/
 
 ## Site nasıl kurulu
 
-13 sayfa, dört tür:
-
-| Sayfa                   | Dosya                                                    |
-| ----------------------- | -------------------------------------------------------- |
-| Ana sayfa (3B hero)     | `src/pages/index.astro`                                  |
-| İşler listesi           | `src/pages/isler/index.astro`                            |
-| Proje sayfaları (×8)    | `src/pages/isler/[slug].astro` + `src/content/work/*.md` |
-| İletişim, Gizlilik, 404 | `src/pages/`                                             |
+| Sayfa                        | Dosya                                                        |
+| ---------------------------- | ------------------------------------------------------------ |
+| Ana sayfa                    | `src/pages/index.astro`, sahne `src/components/Stage.astro`  |
+| Hizmet sayfaları (×3)        | `src/pages/*.astro`, iskelet `src/layouts/ServicePage.astro` |
+| İşler listesi ve projeler    | `src/pages/isler/`, içerik `src/content/work/*.md`           |
+| Yazılar                      | `src/pages/yazilar/`, içerik `src/content/posts/*.md`        |
+| Hakkımda, İletişim, Gizlilik | `src/pages/`                                                 |
 
 Siteye giren kişi işletme sahibi; teknik terim kullanılmıyor. Bir metin ekleyeceksen
 ölçüt şu: **bilgisayarla arası olmayan bir esnaf bunu ilk okuyuşta anlıyor mu?**
@@ -26,20 +25,21 @@ Anlamıyorsa o cümle siteye girmez.
 Görseller `src/assets/work/<proje>/` altına konuyor ve frontmatter'dan göreli yolla
 bağlanıyor.
 
-Dikey (telefon) bir ekran görüntüsü eklersen proje otomatik olarak ana sayfadaki
-3B sahneye de girmeye aday olur (ilk beş proje gösteriliyor).
+`tone`, projenin sahne zemin rengi. Telefon çerçevesine kapaktan farklı bir ekran girecekse
+`screen` alanına veriliyor.
 
-## 3B hero
+## Yeni yazı eklemek
 
-`src/components/Hero3D.astro`. Ham WebGL2 ile yazıldı — three.js ya da başka bir
-kütüphane yok, toplam ~4 KB. Gerçek uygulama ekranlarını 3B uzayda dokulu yüzeyler
-olarak çiziyor.
+`src/content/posts/` içine bir `.md` dosyası aç. Başlık, açıklama (70-170 karakter), tarih ve
+ilgili hizmet sayfası yeterli; liste, site haritası, paylaşım görseli ve yapılandırılmış veri
+kendiliğinden oluşuyor.
 
-- Sürüklenebilir; imleç üzerindeyken hafif paralaks veriyor.
-- Her ekran kendi proje sayfasına gidiyor (tuval üstündeki görünmez bağlantılar).
-- WebGL yoksa altındaki normal görsel dizisi görünür kalıyor.
-- Sayfa görüş alanı dışındayken çizim tamamen duruyor.
-- Telefonun "animasyonları azalt" ayarına uyuyor.
+## Hareket
+
+- Açılış sahnesi CSS 3B dönüşümleriyle çiziliyor; imleç ve kaydırmayla derinlik kazanıyor.
+- Hizmetler bölümündeki çerçeve tarayıcıdan telefona dönüşüyor.
+- Karttan proje sayfasına geçişte sahne taşınıyor (tarayıcının kendi View Transitions desteği).
+- Hepsi telefonun "animasyonları azalt" ayarına uyuyor; animasyon kütüphanesi yok.
 
 ## Günlük işler
 
@@ -57,13 +57,13 @@ bağlantıları kontrol ediliyor. Kırık bir bağlantı varsa derleme kırmız�
 
 ## Yayınlama
 
-`main` dalına atılan her commit GitHub Actions ile otomatik yayınlanıyor
-(`.github/workflows/`). Elle bir şey yapmak gerekmiyor.
+`main` dalına atılan her commit Vercel tarafından otomatik derlenip yayınlanıyor. Ayarlar
+`vercel.json` içinde.
 
 ## Alan adı değiştirmek
 
-`astro.config.mjs` içindeki `SITE_URL` ve `BASE_PATH` yeterli. Kendi alan adına
-geçerken `BASE_PATH` `"/"` olacak.
+Alan adını Vercel'de projeye bağlamak yeterli. Canonical, site haritası ve paylaşım adresleri
+bir sonraki derlemede yeni adrese geçiyor (`astro.config.mjs`).
 
 ## Tasarım
 

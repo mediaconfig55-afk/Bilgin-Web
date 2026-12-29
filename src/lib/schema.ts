@@ -51,7 +51,6 @@ export function personNode(): JsonLd {
       "Astro",
       "Supabase",
       "Firebase",
-      "Yapay zeka destekli yazılım geliştirme",
     ],
     sameAs: [site.github, site.playDeveloper.url],
   };
@@ -61,7 +60,7 @@ export function businessNode(): JsonLd {
   return {
     "@type": "ProfessionalService",
     "@id": id.business(),
-    name: `${site.name} · Android uygulama ve web sitesi geliştirme`,
+    name: `${site.name}, web tasarım ve Android uygulama`,
     description: site.description,
     url: absoluteUrl("/"),
     image: absoluteUrl("/og/varsayilan.png"),
@@ -191,7 +190,6 @@ export function articleNode(opts: {
 }
 
 const appCategories: Record<string, string> = {
-  reglim: "HealthApplication",
   hatirlat: "UtilitiesApplication",
   finans: "FinanceApplication",
   "ayik-sofor": "TravelApplication",

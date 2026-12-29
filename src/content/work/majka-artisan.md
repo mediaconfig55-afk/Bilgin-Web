@@ -3,6 +3,7 @@ title: Majka Artisan
 short: Ekşi maya fırını sitesi
 tagline: Ekşi mayalı, el yapımı ekmek üreten küçük bir fırın için marka sitesi.
 description: Majka Artisan için hazırladığım marka sitesi. Ürün sayfaları, üretim süreci, beslenme rehberi, sık sorulanlar ve blogla içerik odaklı bir yapı.
+tone: "#e4c8a6"
 kind: web
 category: Gıda
 year: 2026
@@ -22,8 +23,6 @@ shots:
     alt: Majka Artisan’ın öne çıkan ekmekler bölümü. Dört ürün kartı, içerikleri ve fiyatları.
     caption: Öne çıkan ürünler
     frame: desktop
-services:
-  - /web-sitesi-tasarimi/
 ---
 
 ## İş

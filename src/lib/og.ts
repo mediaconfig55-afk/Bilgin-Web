@@ -14,15 +14,14 @@ export interface OgCard {
 
 type Node = { type: string; props: Record<string, unknown> };
 
-// tokens.css ile aynı ton: açık kırık beyaz, tek kurumsal mavi vurgu.
+// tokens.css ile aynı ton: kobalt sahne, beyaz metin.
 const color = {
-  paper: "#fcfcfd",
-  paper2: "#f6f7f9",
-  rule: "#dfe2e8",
-  ink: "#23272f",
-  muted: "#5c626d",
-  neutral: "#737a86",
-  accent: "#2358b8",
+  paper: "#1c3fbf",
+  rule: "#4a68d0",
+  ink: "#ffffff",
+  muted: "#d5defa",
+  neutral: "#d5defa",
+  accent: "#ffffff",
 };
 
 const fontDir = join(process.cwd(), "src", "assets", "og");
@@ -30,11 +29,9 @@ let fontsPromise: Promise<Parameters<typeof satori>[1]["fonts"]> | undefined;
 
 export function loadFonts() {
   fontsPromise ??= Promise.all([
-    readFile(join(fontDir, "newsreader-500.ttf")),
     readFile(join(fontDir, "plex-sans-400.ttf")),
     readFile(join(fontDir, "plex-sans-600.ttf")),
-  ]).then(([news, plex, plexBold]) => [
-    { name: "Newsreader", data: news, weight: 500, style: "normal" },
+  ]).then(([plex, plexBold]) => [
     { name: "Plex", data: plex, weight: 400, style: "normal" },
     { name: "Plex", data: plexBold, weight: 600, style: "normal" },
   ]);
@@ -126,7 +123,7 @@ export async function renderOgImage(card: OgCard): Promise<Uint8Array> {
           color: color.neutral,
         },
         [
-          h("div", { display: "flex" }, "Samsun · Android uygulama ve web sitesi geliştirme"),
+          h("div", { display: "flex" }, "Web sitesi ve Android uygulaması, Samsun"),
           h("div", { display: "flex", alignItems: "center" }, [
             h("div", { width: 12, height: 12, backgroundColor: color.accent, marginRight: 12 }, ""),
             h("div", { display: "flex" }, siteLabel()),

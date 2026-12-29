@@ -2,14 +2,14 @@
 import { defineConfig, fontProviders } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 
-// GitHub Pages proje sitesi: https://mediaconfig55-afk.github.io/Bilgin-Web/
-// Özel alan adına geçildiğinde SITE_URL'yi alan adına, BASE_PATH'i "/" yapmak yeterli.
-const SITE_URL = process.env.SITE_URL ?? "https://mediaconfig55-afk.github.io";
-const BASE_PATH = process.env.BASE_PATH ?? "/Bilgin-Web";
+// Vercel, derleme sırasında projenin kalıcı adresini ortam değişkeniyle veriyor. Özel alan
+// adı bağlandığında canonical, site haritası ve Open Graph adresleri kendiliğinden ona geçer.
+const vercelHost = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const SITE_URL =
+  process.env.SITE_URL ?? (vercelHost ? `https://${vercelHost}` : "https://bilgin.vercel.app");
 
 export default defineConfig({
   site: SITE_URL,
-  base: BASE_PATH,
   trailingSlash: "always",
   compressHTML: true,
   build: {
@@ -31,8 +31,8 @@ export default defineConfig({
   fonts: [
     {
       provider: fontProviders.google(),
-      name: "Schibsted Grotesk",
-      cssVariable: "--font-schibsted",
+      name: "Funnel Display",
+      cssVariable: "--font-funnel",
       fallbacks: ["Arial", "sans-serif"],
       weights: [500, 600, 700],
       styles: ["normal"],

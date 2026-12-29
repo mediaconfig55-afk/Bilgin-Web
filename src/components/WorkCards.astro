@@ -1,7 +1,8 @@
 ---
-import { Image } from "astro:assets";
+// Proje sahneleri. Uygulamalar dikey, siteler yatay panel; zemin rengi projenin kendisinden.
 import type { CollectionEntry } from "astro:content";
-import { kindLabel, statusLabel } from "../lib/format";
+import Device from "./Device.astro";
+import { statusLabel } from "../lib/format";
 import { url } from "../lib/url";
 
 interface Props {
@@ -9,152 +10,146 @@ interface Props {
 }
 
 const { entries } = Astro.props;
-
-// Her projenin kapağı var; yoksa ilk ekran görüntüsü kullanılıyor.
-// Dikey (telefon) görseller kırpılmadan, tam hâliyle gösteriliyor.
-const cards = entries.map((entry) => {
-  const cover = entry.data.cover;
-  const fallback = entry.data.shots[0];
-  return {
-    entry,
-    shot: cover ?? fallback?.src,
-    alt: (cover ? entry.data.coverAlt : fallback?.alt) ?? `${entry.data.title} ekranı`,
-    dikey: cover ? entry.data.coverFrame === "phone" : fallback?.frame === "phone",
-  };
-});
+const apps = entries.filter((e) => e.data.kind === "android");
+const sites = entries.filter((e) => e.data.kind === "web");
+const rows = [
+  { kind: "phone" as const, list: apps },
+  { kind: "browser" as const, list: sites },
+].filter((row) => row.list.length > 0);
 ---
 
-<ul class="cards" role="list">
-  {
-    cards.map(({ entry, shot, alt, dikey }, i) => (
+{rows.map((row) => (
+  <ul class:list={["cards", `cards--${row.kind}`]} role="list">
+    {row.list.map((entry) => (
       <li>
         <a class="card" href={url(`/isler/${entry.id}/`)}>
-          <span class:list={["card__shot", { "card__shot--dikey": dikey }]}>
-            {shot && (
-              <Image
-                src={shot}
-                alt={alt}
-                widths={[520, 1040]}
-                sizes="(min-width: 46rem) 32rem, calc(100vw - 2.5rem)"
-                loading={i < 2 ? "eager" : "lazy"}
+          <span
+            class="card__panel"
+            style={`background:${entry.data.tone};view-transition-name:is-${entry.id}`}
+          >
+            <span class="card__device">
+              <Device
+                src={entry.data.screen ?? entry.data.cover!}
+                alt={entry.data.coverAlt ?? `${entry.data.title} ekranı`}
+                kind={row.kind}
+                label={entry.data.title}
+                sizes={
+                  row.kind === "phone"
+                    ? "(min-width: 48rem) 19rem, 62vw"
+                    : "(min-width: 48rem) 34rem, 84vw"
+                }
               />
-            )}
-          </span>
-          <span class="card__text">
-            <span class="card__meta">
-              {kindLabel[entry.data.kind]}
-              <span class:list={["status", `status--${entry.data.status}`]}>
-                {statusLabel[entry.data.status]}
-              </span>
             </span>
-            <span class="card__name">{entry.data.title}</span>
-            <span class="card__what">{entry.data.tagline}</span>
           </span>
+          <span class="card__name">{entry.data.title}</span>
+          <span class="card__what">{entry.data.tagline}</span>
+          {entry.data.status === "offline" && (
+            <span class="card__status">{statusLabel[entry.data.status]}</span>
+          )}
         </a>
       </li>
-    ))
-  }
-</ul>
+    ))}
+  </ul>
+))}
 
 <style>
   .cards {
     display: grid;
-    gap: var(--space-xl);
-    padding: 0;
-    margin: 0;
-    list-style: none;
+    gap: var(--space-xl) var(--space-lg);
   }
 
-  .cards > li {
-    display: grid;
+  .cards + .cards {
+    margin-top: var(--space-2xl);
   }
 
   .card {
-    display: grid;
-    gap: var(--space-md);
-    align-content: start;
-    height: 100%;
+    display: block;
     text-decoration: none;
   }
 
-  .card__shot {
-    display: block;
-    overflow: hidden;
-    /* Bütün kartlar aynı oran: satırlar eşit yükseklikte hizalansın. */
-    aspect-ratio: 4 / 3;
-    border: var(--rule-hair) solid var(--color-line);
-    border-radius: var(--radius-lg);
-    background: var(--color-paper-3);
+  .card:focus-visible {
+    outline-offset: 8px;
   }
 
-  .card__shot :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-  }
-
-  /* Telefon ekranı: kırpma yok, tamamı ortada dursun.
-     Kare kutu, yan yana duran yatay kartlarla aynı ritmi kırıyor. */
-  .card__shot--dikey {
+  .card__panel {
     display: grid;
-    /* minmax(0, 1fr): satır kesin yükseklik alsın ki görselin height:100%'ü çözülebilsin. */
-    grid-template-rows: minmax(0, 1fr);
     justify-items: center;
-    padding: var(--space-lg);
-    background: var(--color-paper-3);
+    overflow: hidden;
+    border-radius: var(--radius-panel);
   }
 
-  .card__shot--dikey :global(img) {
-    width: auto;
-    max-width: 100%;
-    height: 100%;
-    object-fit: contain;
-    border-radius: var(--radius-md);
-    box-shadow: 0 1px 4px var(--color-shadow);
+  .cards--phone .card__panel {
+    aspect-ratio: 4 / 4.7;
+    padding-top: 13%;
   }
 
-  .card:hover .card__shot {
-    border-color: var(--color-accent);
+  .cards--browser .card__panel {
+    aspect-ratio: 16 / 10.4;
+    padding-top: 9%;
   }
 
-  .card__text {
-    display: grid;
-    gap: var(--space-3xs);
+  .card__device {
+    display: block;
+    transition: transform 320ms var(--ease-out);
   }
 
-  .card__meta {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    gap: var(--space-xs) var(--space-md);
-    font-size: var(--text-xs);
-    color: var(--color-neutral);
+  .cards--phone .card__device {
+    width: 68%;
+  }
+
+  .cards--browser .card__device {
+    width: 84%;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover .card__device {
+      transform: translateY(-2.5%);
+    }
+
+    .card:hover .card__name {
+      text-decoration-color: currentColor;
+    }
+  }
+
+  .card__name,
+  .card__what,
+  .card__status {
+    display: block;
   }
 
   .card__name {
+    margin-top: var(--space-lg);
     font-family: var(--font-display);
-    font-size: var(--text-lg);
+    font-size: var(--text-xl);
     font-weight: 600;
+    line-height: var(--leading-heading);
     letter-spacing: var(--tracking-heading);
-    color: var(--color-ink);
-  }
-
-  .card:hover .card__name {
-    color: var(--color-accent);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-decoration-color: transparent;
+    transition: text-decoration-color var(--dur-short) ease;
   }
 
   .card__what {
-    font-size: var(--text-sm);
+    margin-top: var(--space-xs);
     line-height: 1.5;
     color: var(--color-muted);
     max-width: 46ch;
   }
 
-  @media (min-width: 46rem) {
-    .cards {
+  .card__status {
+    margin-top: var(--space-xs);
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 48rem) {
+    .cards--phone {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .cards--browser {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: var(--space-2xl) var(--space-xl);
     }
   }
 </style>

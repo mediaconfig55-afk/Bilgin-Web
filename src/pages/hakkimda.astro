@@ -1,0 +1,143 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Breadcrumbs from "../components/Breadcrumbs.astro";
+import WorkCards from "../components/WorkCards.astro";
+import { site } from "../data/site";
+import { sortWork } from "../lib/format";
+import { breadcrumbNode, graph, personNode, webPageNode } from "../lib/schema";
+import { absoluteUrl, url } from "../lib/url";
+
+const apps = (await getCollection("work")).filter((e) => e.data.kind === "android").sort(sortWork);
+
+const ilkeler = [
+  {
+    ad: "Önce kullanan kişi",
+    metin:
+      "Bir ekranın ne kadar güzel olduğundan önce, gece yarısı yorgun birinin onu anlayıp anlamayacağına bakıyorum.",
+  },
+  {
+    ad: "Kişisel bilgiye saygı",
+    metin:
+      "HatırLat ve Finans üyelik istemiyor, kayıtları telefonda tutuyor. Bir bilgi dışarı çıkacaksa bunun bir sebebi olmalı.",
+  },
+  {
+    ad: "Önce işe yarayan kısım",
+    metin:
+      "İlk sürümde her şeyi değil, asıl işi yapan bölümü yayına alıyorum. Gerisini kullananlara bakarak ekliyoruz.",
+  },
+  {
+    ad: "Yazılı ve açık",
+    metin:
+      "Kapsam, fiyat ve değişiklikler yazılı. Bir şeyi yapmamak daha doğruysa bunu baştan söylüyorum.",
+  },
+];
+
+const title = "Hakkımda: Samsun’da Web ve Android Geliştirici | Emre Bilgin";
+const description =
+  "Ben Emre Bilgin. Samsun’da yaşıyorum, işletmeler için web sitesi ve Android uygulaması yapıyorum. Nasıl çalıştığım ve Google Play’de yayında olan uygulamalarım.";
+const crumbs = [
+  { name: "Ana sayfa", href: "/" },
+  { name: "Hakkımda", href: "/hakkimda/" },
+];
+const schema = graph(
+  {
+    ...webPageNode({ path: "/hakkimda/", title, description, type: "ProfilePage", crumbs }),
+    mainEntity: { "@id": absoluteUrl("/#emre-bilgin") },
+  },
+  personNode(),
+  breadcrumbNode("/hakkimda/", crumbs),
+);
+---
+
+<Base title={title} description={description} schema={schema} og="hakkimda">
+  <div class="wrap page-head">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="page-title">Ben Emre Bilgin, Samsun’dan çalışıyorum</h1>
+  </div>
+
+  <div class="wrap ben">
+    <div class="prose">
+      <p>
+        İşletmeler için <a href={url("/web-sitesi-tasarimi/")}>web sitesi</a> ve{" "}
+        <a href={url("/android-uygulama-gelistirme/")}>Android uygulaması</a> yapıyorum. Bir
+        hatırlatıcı, bir gelir gider uygulaması ve Samsun’daki bir özel şoför hizmetinin çağrı
+        uygulaması Google Play’de yayında. Ekranlarını, mağaza sayfalarını ve güncellemelerini ben
+        hazırlıyorum.
+      </p>
+      <p>
+        Samsun’daki bir organizasyon firmasının sitesini, iki işletme için ürün ve marka sitelerini
+        ve kare kodlu bir düğün davetiyesini de yaptım.
+      </p>
+      <p>
+        Benimle çalışırken arada bir ekip ya da müşteri temsilcisi yok. İlk mesajını okuyan, teklifi
+        yazan, işi yapan ve yayına çıkaran aynı kişi.
+      </p>
+      <p>
+        Google Play’deki geliştirici adım
+        <a href={site.playDeveloper.url}>{site.playDeveloper.name}</a>.
+      </p>
+    </div>
+  </div>
+
+  <section class="section section--ice" aria-labelledby="ilke-basligi">
+    <div class="wrap">
+      <h2 id="ilke-basligi" class="section-title">
+        Nasıl çalışırım
+      </h2>
+      <ul class="ilkeler" role="list">
+        {ilkeler.map((i) => (
+          <li>
+            <h3>{i.ad}</h3>
+            <p>{i.metin}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="uyg-basligi">
+    <div class="wrap">
+      <h2 id="uyg-basligi" class="section-title uyg">
+        Yayındaki uygulamalarım
+      </h2>
+      <WorkCards entries={apps} />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ben {
+    padding-bottom: var(--section-gap);
+  }
+
+  .ben .prose {
+    font-size: var(--text-md);
+  }
+
+  .ilkeler {
+    display: grid;
+    gap: var(--space-xl) var(--space-2xl);
+    margin-top: var(--space-2xl);
+  }
+
+  .ilkeler h3 {
+    font-size: var(--text-lg);
+  }
+
+  .ilkeler p {
+    margin-top: var(--space-xs);
+    color: var(--color-muted);
+    max-width: 48ch;
+  }
+
+  .uyg {
+    margin-bottom: var(--space-2xl);
+  }
+
+  @media (min-width: 48rem) {
+    .ilkeler {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+</style>

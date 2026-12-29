@@ -8,14 +8,14 @@ export const getStaticPaths = (async () => {
     {
       slug: "varsayilan",
       kicker: "Samsun",
-      title: "Android uygulamaları ve web siteleri geliştiriyorum.",
-      subtitle: "Google Play’de yayında dört uygulama, işletmeler için hızlı siteler.",
+      title: "Web sitesi tasarımı ve Android uygulaması yapıyorum.",
+      subtitle: "Samsun’dan, tasarımdan yayına tek elden.",
     },
     {
       slug: "isler",
       kicker: "İşler",
       title: "Android uygulamaları ve web siteleri",
-      subtitle: "Reglim, HatırLat, Finans, Ayık Şoför, Defne Organizasyon ve diğerleri",
+      subtitle: "HatırLat, Finans, Ayık Şoför, Defne Organizasyon ve diğerleri",
     },
     {
       slug: "iletisim",
@@ -29,6 +29,36 @@ export const getStaticPaths = (async () => {
       title: "Gizlilik",
       subtitle: "Bu sitede çerez ve izleme kodu yok",
     },
+    {
+      slug: "web-sitesi-tasarimi",
+      kicker: "Hizmet",
+      title: "Web sitesi tasarımı",
+      subtitle: "Telefonda hızlı açılan, Google’da bulunan siteler",
+    },
+    {
+      slug: "android-uygulama-gelistirme",
+      kicker: "Hizmet",
+      title: "Android uygulama geliştirme",
+      subtitle: "Ekran tasarımından Google Play’e",
+    },
+    {
+      slug: "samsun-web-tasarim",
+      kicker: "Samsun",
+      title: "Samsun web tasarım",
+      subtitle: "İşletmene özel site, yüz yüze görüşme",
+    },
+    {
+      slug: "hakkimda",
+      kicker: "Hakkımda",
+      title: "Emre Bilgin",
+      subtitle: "Samsun’da web ve Android geliştirici",
+    },
+    {
+      slug: "yazilar",
+      kicker: "Yazılar",
+      title: "Yaptırmadan önce oku",
+      subtitle: "Web sitesi ve uygulama yaptırma rehberi",
+    },
   ];
 
   for (const entry of await getCollection("work")) {
@@ -38,6 +68,10 @@ export const getStaticPaths = (async () => {
       title: entry.data.title,
       subtitle: entry.data.short,
     });
+  }
+
+  for (const post of await getCollection("posts")) {
+    cards.push({ slug: post.id, kicker: "Yazı", title: post.data.title });
   }
 
   return cards.map((card) => ({ params: { slug: card.slug }, props: { card } }));

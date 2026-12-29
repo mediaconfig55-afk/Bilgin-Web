@@ -1,0 +1,103 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
+import { formatDate, isoDate } from "../../lib/format";
+import { breadcrumbNode, graph, webPageNode } from "../../lib/schema";
+import { absoluteUrl, url } from "../../lib/url";
+
+const posts = (await getCollection("posts")).sort(
+  (a, b) => +b.data.published - +a.data.published || b.id.localeCompare(a.id, "tr"),
+);
+
+const title = "Yazılar: Web Sitesi ve Uygulama Yaptırma Rehberi | Emre Bilgin";
+const description =
+  "Web sitesi ya da Android uygulama yaptırmadan önce işine yarayacak yazılar. Fiyatı ne belirler, teklif alırken ne sorulur, Google’da nasıl bulunursun?";
+const crumbs = [
+  { name: "Ana sayfa", href: "/" },
+  { name: "Yazılar", href: "/yazilar/" },
+];
+const schema = graph(
+  webPageNode({ path: "/yazilar/", title, description, type: "CollectionPage", crumbs }),
+  breadcrumbNode("/yazilar/", crumbs),
+  {
+    "@type": "ItemList",
+    "@id": `${absoluteUrl("/yazilar/")}#liste`,
+    itemListElement: posts.map((post, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      url: absoluteUrl(`/yazilar/${post.id}/`),
+      name: post.data.title,
+    })),
+  },
+);
+---
+
+<Base title={title} description={description} schema={schema} og="yazilar">
+  <div class="wrap page-head">
+    <Breadcrumbs items={crumbs} />
+    <h1 class="page-title">Yaptırmadan önce oku</h1>
+    <p class="lede">
+      Web sitesi ya da uygulama yaptırmayı düşünen işletme sahipleri için, teknik terim kullanmadan
+      yazdım.
+    </p>
+  </div>
+
+  <ul class="wrap liste" role="list">
+    {posts.map((post) => (
+      <li>
+        <a href={url(`/yazilar/${post.id}/`)}>
+          <h2>{post.data.title}</h2>
+          <p>{post.data.description}</p>
+          <time datetime={isoDate(post.data.published)}>{formatDate(post.data.published)}</time>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Base>
+
+<style>
+  .liste {
+    padding-bottom: var(--section-gap);
+  }
+
+  li {
+    border-top: 1px solid var(--color-line);
+  }
+
+  a {
+    display: grid;
+    gap: var(--space-sm) var(--space-2xl);
+    padding-block: var(--space-xl);
+    text-decoration: none;
+  }
+
+  h2 {
+    font-size: var(--text-xl);
+    transition: color var(--dur-short) ease;
+  }
+
+  a:hover h2 {
+    color: var(--color-stage);
+  }
+
+  p {
+    color: var(--color-muted);
+    max-width: 58ch;
+  }
+
+  time {
+    font-size: var(--text-xs);
+    color: var(--color-muted);
+  }
+
+  @media (min-width: 62rem) {
+    a {
+      grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+    }
+
+    time {
+      grid-column: 2;
+    }
+  }
+</style>

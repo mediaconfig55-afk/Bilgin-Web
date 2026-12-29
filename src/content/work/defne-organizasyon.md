@@ -3,6 +3,7 @@ title: Defne Organizasyon
 short: Organizasyon firması sitesi
 tagline: Samsun’da düğün, kına ve nişan organizasyonu yapan bir firmanın çok sayfalı web sitesi.
 description: Defne Organizasyon için hazırladığım web sitesi. Sekiz hizmet sayfası, filtreli galeri, KVKK metni ve Samsun aramalarına göre kurulan sayfa yapısı.
+tone: "#f2d0d2"
 kind: web
 category: Organizasyon
 year: 2026
@@ -29,9 +30,6 @@ shots:
     alt: Defne Organizasyon ana sayfasının telefondaki görünümü.
     caption: Telefon görünümü
     frame: phone
-services:
-  - /web-sitesi-tasarimi/
-  - /samsun-web-tasarim/
 ---
 
 ## İhtiyaç

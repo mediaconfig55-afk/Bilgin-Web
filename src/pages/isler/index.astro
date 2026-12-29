@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Breadcrumbs from "../../components/Breadcrumbs.astro";
 import WorkCards from "../../components/WorkCards.astro";
 import { sortWork } from "../../lib/format";
 import { breadcrumbNode, graph, webPageNode } from "../../lib/schema";
@@ -13,13 +14,11 @@ const sites = work.filter((e) => e.data.kind === "web");
 const gruplar = [
   {
     id: "uygulamalar",
-    etiket: "Android uygulaması",
     baslik: "Google Play’de yayında",
     entries: apps,
   },
   {
     id: "siteler",
-    etiket: "Web sitesi",
     baslik: "İşletmeler için hazırladığım siteler",
     entries: sites,
   },
@@ -51,29 +50,28 @@ const schema = graph(
 
 <Base title={title} description={description} schema={schema} og="isler">
   <div class="wrap page-head">
-    <p class="block-label">İşler</p>
-    <h1 class="page-title">{apps.length} uygulama, {sites.length} web projesi</h1>
+    <Breadcrumbs items={crumbs} />
+    <h1 class="page-title">
+      {apps.length} uygulama, {sites.length} web projesi
+    </h1>
     <p class="lede">
       Her birinin sayfasında ne işe yaradığını ve ekranlarını görürsün. Görüntüler gerçek
       sürümlerden alındı.
     </p>
   </div>
 
-  {
-    gruplar.map((grup) => (
-      <section class="section section--line" id={grup.id} aria-labelledby={`${grup.id}-basligi`}>
-        <div class="wrap">
-          <p class="block-label">{grup.etiket}</p>
-          <h2 id={`${grup.id}-basligi`} class="section-title">
-            {grup.baslik}
-          </h2>
-          <div class="grup__liste">
-            <WorkCards entries={grup.entries} />
-          </div>
+  {gruplar.map((grup) => (
+    <section class="section section--flush" id={grup.id} aria-labelledby={`${grup.id}-basligi`}>
+      <div class="wrap">
+        <h2 id={`${grup.id}-basligi`} class="section-title">
+          {grup.baslik}
+        </h2>
+        <div class="grup__liste">
+          <WorkCards entries={grup.entries} />
         </div>
-      </section>
-    ))
-  }
+      </div>
+    </section>
+  ))}
 </Base>
 
 <style>

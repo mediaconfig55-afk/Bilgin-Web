@@ -27,6 +27,10 @@ const work = defineCollection({
       playUrl: z.url().optional(),
       liveUrl: z.url().optional(),
       links: z.array(z.object({ label: z.string(), href: z.url() })).default([]),
+      /** Proje sahnesinin zemin rengi; uygulamanın kendi renginden geliyor. */
+      tone: z.string().regex(/^#[0-9a-f]{6}$/),
+      /** Telefon çerçevesine girecek saf ekran; yoksa kapak kullanılıyor. */
+      screen: image().optional(),
       icon: image().optional(),
       cover: image().optional(),
       coverAlt: z.string().optional(),
@@ -44,4 +48,16 @@ const work = defineCollection({
     }),
 });
 
-export const collections = { work };
+const posts = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+  schema: z.object({
+    title: z.string(),
+    seoTitle: z.string().max(48).optional(),
+    description: z.string().min(70).max(170),
+    published: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    service: z.enum(["/web-sitesi-tasarimi/", "/android-uygulama-gelistirme/"]),
+  }),
+});
+
+export const collections = { work, posts };

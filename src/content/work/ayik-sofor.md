@@ -3,6 +3,7 @@ title: Ayık Şoför Samsun
 short: Özel şoför çağırma
 tagline: Samsun’da özel şoför çağırma uygulaması. Talep, konum bağlantısıyla birlikte WhatsApp’tan iletiliyor.
 description: Ayık Şoför Samsun için geliştirdiğim Android uygulaması. Şoför talebini konum bağlantısıyla WhatsApp’a iletiyor; sunucu ya da panel gerektirmiyor.
+tone: "#a5e2d0"
 kind: android
 category: Ulaşım
 year: 2026
@@ -35,9 +36,6 @@ shots:
     alt: Ayık Şoför şoför hattı ekranı. WhatsApp ve telefonla ulaşma seçenekleri.
     caption: Şoför hattı
     frame: phone
-services:
-  - /android-uygulama-gelistirme/
-  - /samsun-web-tasarim/
 ---
 
 ## Ne işe yarıyor
@@ -46,7 +44,7 @@ Ayık Şoför, Samsun’da alkol aldığınızda ya da yorgun olduğunuzda sizi 
 
 ## Neden ayrı bir sipariş paneli yok
 
-Hizmet zaten WhatsApp üzerinden yürüyordu. Uygulama; ad, plaka, kişi sayısı, varış adresi ve konumu hazır bir WhatsApp mesajına dönüştürüyor. İşletmenin bakmakla uğraşacağı bir panel yok — dolayısıyla aylık bir gideri de yok.
+Hizmet zaten WhatsApp üzerinden yürüyordu. Uygulama; ad, plaka, kişi sayısı, varış adresi ve konumu hazır bir WhatsApp mesajına dönüştürüyor. İşletmenin bakmakla uğraşacağı bir panel yok, dolayısıyla aylık bir gideri de yok.
 
 ## Müşterinin gördüğü
 

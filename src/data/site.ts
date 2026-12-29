@@ -4,7 +4,7 @@ export const site = {
   name: "Emre Bilgin",
   jobTitle: "Android uygulama ve web sitesi geliştirici",
   description:
-    "Samsun’da Android uygulama ve web sitesi geliştiriyorum. Google Play’de yayında dört uygulama, işletmeler için hızlı ve aramada bulunan siteler.",
+    "Samsun’da Android uygulama ve web sitesi geliştiriyorum. Tasarımdan yayına, işin tamamı tek elden.",
   lang: "tr",
   locale: "tr_TR",
   city: "Samsun",
@@ -33,6 +33,31 @@ export const mailtoUrl = (subject = "Proje hakkında") =>
   `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const primaryNav = [
+  { href: "/web-sitesi-tasarimi/", label: "Web sitesi" },
+  { href: "/android-uygulama-gelistirme/", label: "Android uygulaması" },
   { href: "/isler/", label: "İşler" },
+  { href: "/yazilar/", label: "Yazılar" },
+  { href: "/hakkimda/", label: "Hakkımda" },
   { href: "/iletisim/", label: "İletişim" },
+] as const;
+
+export const footerNav = [
+  {
+    title: "Hizmetler",
+    links: [
+      { href: "/web-sitesi-tasarimi/", label: "Web sitesi tasarımı" },
+      { href: "/android-uygulama-gelistirme/", label: "Android uygulama geliştirme" },
+      { href: "/samsun-web-tasarim/", label: "Samsun web tasarım" },
+    ],
+  },
+  {
+    title: "Site",
+    links: [
+      { href: "/isler/", label: "İşler" },
+      { href: "/yazilar/", label: "Yazılar" },
+      { href: "/hakkimda/", label: "Hakkımda" },
+      { href: "/iletisim/", label: "İletişim" },
+      { href: "/gizlilik/", label: "Gizlilik" },
+    ],
+  },
 ] as const;
