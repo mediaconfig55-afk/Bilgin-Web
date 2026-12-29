@@ -21,8 +21,8 @@ sekiz hizmet, sekiz sayfa.
 </dd>
 <dt>Ürün kataloğu</dt>
 <dd>
-Ürün gruplarına ayrılan, içinde arama yapılabilen, her ürünün kendi sayfası olan katalog.
-<a href="/isler/ikon-klima/">İkon Klima için hazırladığım katalog</a> bir örnek.
+Gruplara ayrılan, her ürünün kendi sayfası ve hazır WhatsApp mesajı olan katalog.
+<a href="/isler/ikon-klima/">İkon Klima’nın ısı pompası sitesi</a> bir örnek.
 </dd>
 <dt>Marka sitesi</dt>
 <dd>

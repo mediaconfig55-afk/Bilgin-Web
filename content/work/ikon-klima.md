@@ -1,31 +1,30 @@
 ---
 title: İkon Klima
-short: Klima ürün kataloğu
-tagline: Klima ve ısı pompası satan bir firma için ürün kataloğu sitesi.
-description: İkon Klima ve Isı Sistemleri için hazırladığım ürün kataloğu sitesi. Ürün grubu filtreleri, arama, ürün detay sayfaları ve telefona uygun tasarım.
+short: Isı pompası ve klima sitesi
+tagline: Samsun’da ısı pompası ve klima satan bir firma için ürün ve keşif talebi sitesi.
+description: İkon Klima için hazırladığım, samsunisipompasi.com.tr adresinde yayında olan site. Ürün sayfaları, dış hava göstergesi, model danışmanı ve WhatsApp’tan keşif talebi.
 kind: web
 category: İklimlendirme
 year: 2026
-order: 6
-status: offline
-role: Tasarım, geliştirme
-client: İkon Klima ve Isı Sistemleri
+order: 4
+status: live
+role: Tasarım, geliştirme, teknik SEO, yayın
+client: İkon Klima
 location: Samsun
 stack:
-  - HTML
-  - CSS
-  - JavaScript
-  - Vite
-  - Three.js
-cover: /work/ikon-klima/ana-sayfa.jpg
-coverAlt: İkon Klima ana sayfası. Lacivert zemin üzerinde "Mükemmel İklim, Ödünsüz Konfor." başlığı ve duvar tipi klima görseli.
+  - Next.js
+  - React
+  - Vercel
+liveUrl: https://samsunisipompasi.com.tr/
+cover: /work/ikon-klima/isi-pompasi-ana-sayfa.jpg
+coverAlt: İkon Klima ana sayfası. Açık zemin üzerinde "Samsun'da ısı pompası ve klimada doğru seçim." başlığı ve ısı pompası görseli.
 coverFrame: desktop
 shots:
-  - src: /work/ikon-klima/urunler.jpg
-    alt: İkon Klima ürün bölümü. Ürün grubu sekmeleri ve enerji sınıfı etiketli klima kartları.
-    caption: Ürün grupları ve kartlar
+  - src: /work/ikon-klima/urun-sayfasi.jpg
+    alt: İkon Klima ürün sayfası. Isı pompası görseli, öne çıkan üç teknik değer ve WhatsApp’tan sor düğmesi.
+    caption: Her ürünün kendi sayfası
     frame: desktop
-  - src: /work/ikon-klima/mobil.jpg
+  - src: /work/ikon-klima/isi-pompasi-mobil.jpg
     alt: İkon Klima ana sayfasının telefondaki görünümü.
     caption: Telefon görünümü
     frame: phone
@@ -33,17 +32,16 @@ shots:
 
 ## İş
 
-İkon Klima ve Isı Sistemleri; duvar tipi klimadan büyük bina sistemlerine ve ısı pompasına kadar geniş bir ürün yelpazesi satıyor, kurulum ve bakım yapıyor. Sitenin asıl görevi ürünleri bulunur kılmak: hangi model hangi alana uygun, enerji sınıfı ne, bilgi almak için kime yazılır.
+İkon Klima, Atakum’dan bütün Samsun’a ısı pompası, sıcak su tankı ve klima satıyor; keşfi ve montajı da kendisi yapıyor. Isı pompası çoğu kişinin ilk kez alacağı bir ürün. Site bu yüzden önce “bana hangisi uygun?” sorusunu cevaplıyor, sonra ücretsiz keşfe yönlendiriyor.
 
 ## Neler var
 
-- Beş ürün grubu için ayrı sekmeler.
-- Ürün adına, modele ya da özelliğe göre arama.
-- Her ürünün kendi sayfası; kartlarda enerji sınıfı etiketi.
-- Sık sorulan sorular ve her sayfadan WhatsApp’a tek dokunuş.
+- Isı pompaları, sıcak su tankları ve klimalar için ayrı sekmeler.
+- Her ürünün kendi sayfası, teknik değerleri ve o ürün için hazır WhatsApp mesajı.
+- Dış hava sıcaklığını kaydırınca hangi modelin çalıştığını gösteren bir gösterge.
+- Evini kendi cümleleriyle anlatan ziyaretçiye uygun modeli öneren bir danışman.
+- Telefonda ekranın altında duran WhatsApp ve arama düğmeleri.
 
-Firma yeni bir model eklemek istediğinde tek bir listeye satır eklemesi yetiyor; sayfalara dokunması gerekmiyor.
+## Google için
 
-## Durum
-
-Site şu an yayında değil. Buradaki görüntüler teslim edilen sürümden alındı.
+Adresin kendisi aranan kelime: samsunisipompasi.com.tr. Hizmet verilen ilçeler, sık sorulan sorular ve ürün sayfaları Google’ın okuyabildiği biçimde işlendi.
