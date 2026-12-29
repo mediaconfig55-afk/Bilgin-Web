@@ -6,14 +6,14 @@
   "trailingSlash": true,
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "bilgin-sigma.vercel.app"
         }
       ],
-      "destination": "https://bilgin-web.vercel.app/:path*",
+      "destination": "https://bilgin-web.vercel.app/$1",
       "permanent": true
     }
   ],
