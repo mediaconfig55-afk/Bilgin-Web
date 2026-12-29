@@ -3,10 +3,10 @@
 import { writeFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
 
-const STAGE = "#1c3fbf";
-const PAPER = "#ffffff";
+const STAGE = "#0b4a45";
+const PAPER = "#ffb454";
 
-/** Kobalt zeminde "E": bir gövde ve üç kol. scale, harfin kareye oranı. */
+/** Petrol yeşili zeminde "E": bir gövde ve üç kol. scale, harfin kareye oranı. */
 function svgFor({ size, radius, scale }) {
   const h = size * scale;
   const w = h * 0.74;

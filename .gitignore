@@ -1,10 +1,11 @@
 # build
-dist/
-.astro/
+.next/
+next-env.d.ts
+*.tsbuildinfo
 
 # dependencies
 node_modules/
-# CI (withastro/action) paket yöneticisini kilit dosyasından tanıyor; global ignore'u burada geri alıyoruz.
+# Global ignore kilit dosyasını gizliyor; burada geri alıyoruz.
 !package-lock.json
 
 # logs

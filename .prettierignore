@@ -1,6 +1,6 @@
-dist/
-.astro/
+.next/
 node_modules/
 package-lock.json
-src/assets/
 public/
+assets/
+content/

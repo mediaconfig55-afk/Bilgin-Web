@@ -1,18 +1,22 @@
 # Bilgin Web
 
-Emre Bilgin'in kişisel sitesi. Astro ile kuruldu, Vercel'de yayınlanıyor.
+Emre Bilgin'in kişisel sitesi. Next.js ile kuruldu, açılış sahnesi three.js (WebGL) ile
+çiziliyor, Vercel'de yayınlanıyor.
 
 **Yayında:** https://bilgin-web.vercel.app/
 
 ## Site nasıl kurulu
 
-| Sayfa                        | Dosya                                                        |
-| ---------------------------- | ------------------------------------------------------------ |
-| Ana sayfa                    | `src/pages/index.astro`, sahne `src/components/Stage.astro`  |
-| Hizmet sayfaları (×3)        | `src/pages/*.astro`, iskelet `src/layouts/ServicePage.astro` |
-| İşler listesi ve projeler    | `src/pages/isler/`, içerik `src/content/work/*.md`           |
-| Yazılar                      | `src/pages/yazilar/`, içerik `src/content/posts/*.md`        |
-| Hakkımda, İletişim, Gizlilik | `src/pages/`                                                 |
+| Ne                       | Nerede                                                     |
+| ------------------------ | ---------------------------------------------------------- |
+| Ana sayfa                | `app/page.tsx`                                             |
+| 3B dalış sahnesi         | `components/Dive.tsx`, `lib/scene/`, ayarı `lib/worlds.ts` |
+| Hizmet sayfaları (×3)    | `app/[hizmet]/`, metinler `content/pages/*.md`             |
+| İşler                    | `app/isler/`, içerik `content/work/*.md`                   |
+| Yazılar                  | `app/yazilar/`, içerik `content/posts/*.md`                |
+| Ortak parçalar           | `components/ui.tsx`                                        |
+| Renkler ve bütün stiller | `app/globals.css`                                          |
+| İletişim bilgileri, menü | `lib/site.ts`                                              |
 
 Siteye giren kişi işletme sahibi; teknik terim kullanılmıyor. Bir metin ekleyeceksen
 ölçüt şu: **bilgisayarla arası olmayan bir esnaf bunu ilk okuyuşta anlıyor mu?**
@@ -20,55 +24,48 @@ Anlamıyorsa o cümle siteye girmez.
 
 ## Yeni proje eklemek
 
-`src/content/work/` içine bir `.md` dosyası aç. Frontmatter alanları
-`src/content.config.ts` içinde tanımlı; `order` sıralamayı belirliyor (küçük olan önce).
-Görseller `src/assets/work/<proje>/` altına konuyor ve frontmatter'dan göreli yolla
-bağlanıyor.
+`content/work/` içine bir `.md` dosyası aç; alanlar `lib/content.ts` içindeki `WorkData`'da
+tanımlı, `order` sıralamayı belirliyor (küçük olan önce). Görselleri `public/work/<proje>/`
+altına koy. Projenin zemin rengini `lib/worlds.ts` içindeki `workColors`'a ekle.
 
-`tone`, projenin sahne zemin rengi. Telefon çerçevesine kapaktan farklı bir ekran girecekse
-`screen` alanına veriliyor.
+Projenin ana sayfadaki dalışa da girmesi için `scripts/make-textures.mjs` ile ekran dokusunu
+üret (`npm run textures`) ve `lib/worlds.ts` içindeki `worlds` listesine ekle. `app/globals.css`
+içindeki `.gl .dive` yüksekliği dünya başına 180vh hesabıyla yazıldı; onu da büyüt.
 
 ## Yeni yazı eklemek
 
-`src/content/posts/` içine bir `.md` dosyası aç. Başlık, açıklama (70-170 karakter), tarih ve
-ilgili hizmet sayfası yeterli; liste, site haritası, paylaşım görseli ve yapılandırılmış veri
+`content/posts/` içine bir `.md` dosyası aç. Başlık, açıklama (70-170 karakter), tarih ve ilgili
+hizmet sayfası yeterli; liste, site haritası, paylaşım görseli ve yapılandırılmış veri
 kendiliğinden oluşuyor.
 
-## Hareket
+## Dalış nasıl çalışıyor
 
-- Açılış sahnesi CSS 3B dönüşümleriyle çiziliyor; imleç ve kaydırmayla derinlik kazanıyor.
-- Hizmetler bölümündeki çerçeve tarayıcıdan telefona dönüşüyor.
-- Karttan proje sayfasına geçişte sahne taşınıyor (tarayıcının kendi View Transitions desteği).
-- Hepsi telefonun "animasyonları azalt" ayarına uyuyor; animasyon kütüphanesi yok.
+Kaydırma kamerayı ileri götürüyor. Cihaza yaklaşınca ekran ortasından açılıyor ve ardındaki dünya
+görünüyor; kamera ekrandan geçince o dünyaya girilmiş oluyor. Metinler gerçek HTML, sahne yalnızca
+arkalarında duruyor. WebGL yoksa aynı metinler düz görsellerle alt alta diziliyor; "animasyonları
+azalt" açıksa kamera hareket etmiyor. Yavaş cihazda çözünürlük kendiliğinden düşüyor.
 
 ## Günlük işler
 
 ```bash
 npm install
 npm run dev        # geliştirme
-npm run build      # derle + dist denetimi
-npm run preview    # derlenmiş hâli aç
+npm run build      # derle
+npm run start      # derlenmiş hâli aç
 npm run check      # tip kontrolü
+npm run verify     # açık siteyi denetle (önce: npx next start -p 4400)
 ```
 
-`npm run build`, derlemeden sonra `scripts/verify-dist.mjs` çalıştırıyor: her sayfanın
-başlığı, açıklaması, canonical adresi, tek bir h1'i, OG görseli, JSON-LD'si ve iç
-bağlantıları kontrol ediliyor. Kırık bir bağlantı varsa derleme kırmızıya düşüyor.
+`npm run verify` her sayfanın başlığını, açıklamasını, canonical adresini, tek h1'ini, paylaşım
+görselini, yapılandırılmış verisini ve iç bağlantılarını kontrol ediyor. Canlı siteye de
+çalışıyor: `node scripts/verify-site.mjs https://bilgin-web.vercel.app`
 
 ## Yayınlama
 
-`main` dalına atılan her commit Vercel tarafından otomatik derlenip yayınlanıyor. Ayarlar
-`vercel.json` içinde.
+`main` dalına atılan her commit Vercel tarafından otomatik derlenip yayınlanıyor. Diğer dallar
+önizleme adresi alıyor. Ayarlar `vercel.json` içinde.
 
 ## Alan adı değiştirmek
 
-Alan adını Vercel'de projeye bağla, sonra `astro.config.mjs` içindeki `SITE_URL` değerini
-değiştir. Canonical, site haritası ve paylaşım adresleri oradan üretiliyor. Eski adresi yenisine
-yönlendirmek için `vercel.json` içindeki `redirects` bölümüne bak.
-
-## Tasarım
-
-Renkler, yazı tipleri ve boşluklar `src/styles/tokens.css` içinde tek yerden
-yönetiliyor. Kodun hiçbir yerinde doğrudan renk kodu yazılmıyor; her şey bu
-dosyadaki değişkenlere bağlı. Yazı tipleri derleme sırasında indirilip site ile
-birlikte sunuluyor, ziyaretçinin tarayıcısı Google'a istek atmıyor.
+Alan adını Vercel'de projeye bağla, sonra `lib/site.ts` içindeki `url` değerini değiştir. Eski
+adresi yenisine yönlendirmek için `vercel.json` içindeki `redirects` bölümüne bak.
