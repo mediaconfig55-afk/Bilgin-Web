@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import type { PropKind, World } from "../worlds";
+import type { World } from "../worlds";
 
 export interface Device {
   group: THREE.Group;
@@ -134,8 +134,7 @@ export function createDevice(kind: World["device"]): Device {
         `#include <map_fragment>
         vec2 q = abs(face * size) - vec2(open * size.x, open) + open * 0.45;
         float edge = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - open * 0.45;
-        diffuseColor.a *= open > 0.0 ? smoothstep(-0.003, 0.003, edge) : 1.0;
-        diffuseColor.rgb += (1.0 - smoothstep(0.004, 0.016, edge)) * step(0.001, open);`,
+        diffuseColor.a *= open > 0.0 ? smoothstep(-0.003, 0.003, edge) : 1.0;`,
       );
   };
   screen.layers.enable(1);
@@ -157,56 +156,25 @@ export function createDevice(kind: World["device"]): Device {
   screen.renderOrder = 11;
   group.add(screen, mask);
 
+  // Zemine oturmasını sağlayan yumuşak gölge.
+  const shade = new THREE.Mesh(
+    new THREE.PlaneGeometry(outerW * 1.9, outerH * 1.6),
+    new THREE.ShaderMaterial({
+      transparent: true,
+      depthWrite: false,
+      uniforms: { extent: { value: new THREE.Vector2(outerW / 2, outerH / 2) } },
+      vertexShader:
+        "varying vec2 at; void main(){ at = position.xy; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+      fragmentShader: `varying vec2 at; uniform vec2 extent;
+        void main(){
+          vec2 q = abs(at) - extent * 0.86;
+          float d = length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+          gl_FragColor = vec4(0.03, 0.13, 0.12, 0.3 * pow(1.0 - smoothstep(-0.25, 0.95, d), 2.0));
+        }`,
+    }),
+  );
+  shade.position.set(0.12, -0.3, -depth - 0.25);
+  group.add(shade);
+
   return { group, screen, mask, open, width: outerW, height: outerH };
-}
-
-/** Dünyanın içinde süzülen nesneler, projenin kendi konusundan. */
-export function createProp(kind: PropKind, [first, second]: [string, string]) {
-  const group = new THREE.Group();
-  const a = new THREE.MeshStandardMaterial({ color: first, roughness: 0.3, metalness: 0.05 });
-  const b = new THREE.MeshStandardMaterial({ color: second, roughness: 0.36, metalness: 0.05 });
-
-  if (kind === "pin") {
-    const profile: THREE.Vector2[] = [new THREE.Vector2(0, -0.62)];
-    for (let i = 0; i <= 26; i++) {
-      const angle = -0.62 + (i / 26) * (Math.PI / 2 + 0.62);
-      profile.push(new THREE.Vector2(Math.cos(angle) * 0.36, Math.sin(angle) * 0.36));
-    }
-    const drop = new THREE.Mesh(new THREE.LatheGeometry(profile, 36), a);
-    drop.scale.z = 0.62;
-    const eye = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.5, 28), b);
-    eye.rotation.x = Math.PI / 2;
-    group.add(drop, eye);
-  } else if (kind === "pill") {
-    const half = new THREE.CapsuleGeometry(0.2, 0.3, 10, 24);
-    const top = new THREE.Mesh(half, a);
-    top.position.y = 0.15;
-    const bottom = new THREE.Mesh(half, b);
-    bottom.position.y = -0.15;
-    bottom.scale.set(0.985, 1, 0.985);
-    group.add(top, bottom);
-  } else if (kind === "petal") {
-    const petal = new THREE.SphereGeometry(0.42, 28, 18);
-    const pos = petal.attributes.position;
-    for (let i = 0; i < pos.count; i++) {
-      const x = pos.getX(i);
-      const y = pos.getY(i);
-      pos.setXYZ(i, x * (0.62 + y * 0.42), y, pos.getZ(i) * 0.1 + x * x * 0.9 + y * y * 0.35);
-    }
-    petal.computeVertexNormals();
-    group.add(new THREE.Mesh(petal, a));
-  } else {
-    const gold = new THREE.MeshStandardMaterial({ color: first, roughness: 0.26, metalness: 0.75 });
-    const face = new THREE.MeshStandardMaterial({ color: second, roughness: 0.34, metalness: 0.6 });
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.4, 0.4, 0.09, 48), face);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(0.4, 0.05, 14, 56), gold);
-    rim.rotation.x = Math.PI / 2;
-    const inner = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.02, 10, 40), gold);
-    inner.rotation.x = Math.PI / 2;
-    inner.position.y = 0.05;
-    const back = inner.clone();
-    back.position.y = -0.05;
-    group.add(body, rim, inner, back);
-  }
-  return group;
 }

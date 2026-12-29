@@ -34,7 +34,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#062b28",
+  themeColor: "#edf1f0",
 };
 
 // Yükseklikler ilk boyamadan önce belli olsun diye WebGL desteği burada soruluyor.
@@ -54,11 +54,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </main>
         <footer className="foot">
           <div className="foot__world">
-            <div className="corridor" aria-hidden="true">
-              {[0, 1, 2, 3, 4, 5].map((i) => (
-                <span key={i} style={{ "--i": i } as React.CSSProperties} />
-              ))}
-            </div>
             <div className="wrap foot__in">
               <p className="foot__say">Sıradaki ekran seninki olsun.</p>
               <div className="actions">

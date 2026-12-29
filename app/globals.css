@@ -1,18 +1,15 @@
-/* Renkler: petrol derinliği, sis rengi zemin, sokak lambası sarısı tuş.
-   Her projenin kendi derin rengi --world ile geliyor. */
+/* Tek renk ailesi: beyaz sayfa, açık gri-yeşil zemin, petrol yeşili eylem. */
 :root {
-  --deep: #062b28;
+  --page: #ffffff;
+  --ground: #edf1f0;
   --petrol: #0b4a45;
-  --mist: #e6eeeb;
-  --mist-lit: #f4f8f6;
-  --ink: #0b2321;
-  --ink-soft: #3c5653;
-  --sun: #ffb454;
-  --sun-edge: #b86a12;
-  --world: var(--petrol);
+  --petrol-deep: #07332f;
+  --ink: #10201e;
+  --ink-soft: #4a5f5c;
+  --line: #d5dedb;
   --ease: cubic-bezier(0.23, 1, 0.32, 1);
-  --gutter: clamp(1.15rem, 4vw, 3.5rem);
-  --space: clamp(4.5rem, 10vw, 9rem);
+  --gutter: clamp(1.25rem, 4vw, 3.5rem);
+  --space: clamp(4.5rem, 9vw, 8rem);
 }
 
 *,
@@ -23,11 +20,11 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-padding-top: 6rem;
-  background: var(--deep);
+  background: var(--page);
 }
 body {
   margin: 0;
-  background: var(--mist);
+  background: var(--page);
   color: var(--ink);
   font:
     400 clamp(1.05rem, 0.98rem + 0.3vw, 1.2rem)/1.6 var(--font-archivo),
@@ -72,9 +69,8 @@ a {
   text-decoration-thickness: 0.08em;
 }
 :focus-visible {
-  outline: 3px solid var(--sun);
-  outline-offset: 4px;
-  box-shadow: 0 0 0 4px var(--deep);
+  outline: 3px solid var(--petrol);
+  outline-offset: 3px;
   border-radius: 6px;
 }
 main:focus {
@@ -87,8 +83,8 @@ main:focus {
   top: 0.5rem;
   left: 0.5rem;
   padding: 0.7rem 1rem;
-  background: var(--sun);
-  color: var(--ink);
+  background: var(--petrol);
+  color: #fff;
   transform: translateY(-200%);
 }
 .skip:focus {
@@ -106,15 +102,13 @@ main:focus {
 .section--tight {
   padding-top: 0;
 }
-.section--night {
-  background: var(--deep);
-  color: #fff;
+.section--tint {
+  background: var(--ground);
 }
 .title {
-  max-width: 17ch;
+  max-width: 22ch;
   margin-bottom: clamp(2.25rem, 5vw, 4.5rem);
-  font-size: clamp(2.2rem, 1.3rem + 3.7vw, 4.6rem);
-  font-stretch: 108%;
+  font-size: clamp(1.95rem, 1.4rem + 2.2vw, 3.3rem);
 }
 .title--small {
   font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
@@ -137,7 +131,7 @@ main:focus {
 }
 .link {
   font-weight: 600;
-  text-decoration-color: var(--sun-edge);
+  text-decoration-color: var(--petrol);
 }
 .actions {
   display: flex;
@@ -146,82 +140,59 @@ main:focus {
   margin-top: 2rem;
 }
 
-/* Tuş: yuvada duran kalın bir yüz. Üzerine gelince yükselir, basınca yuvaya iner. */
 .btn {
-  --edge: var(--sun-edge);
-  --face: var(--sun);
-  --text: #241400;
   display: inline-block;
-  border-radius: 1rem;
-  background: var(--edge);
-  color: var(--text);
-  font-weight: 640;
+  padding: 0.95rem 1.5rem;
+  border: 1.5px solid var(--petrol);
+  border-radius: 0.75rem;
+  background: var(--petrol);
+  color: #fff;
+  font-weight: 600;
   line-height: 1.2;
   text-decoration: none;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
-}
-.btn__face {
-  display: block;
-  padding: 1.05rem 1.6rem;
-  border-radius: inherit;
-  background: linear-gradient(#fff3, #fff0 55%), var(--face);
-  box-shadow: inset 0 1px 0 #fff8;
-  transform: translateY(-6px);
-  transition: transform 180ms var(--ease);
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease);
 }
 .btn--clear {
-  --edge: #02110f;
-  --face: #174f4a;
-  --text: #fff;
-}
-.btn--clear .btn__face {
-  box-shadow: inset 0 1px 0 #ffffff40;
+  background: transparent;
+  color: var(--petrol);
 }
 .btn--small {
-  border-radius: 0.75rem;
-}
-.btn--small .btn__face {
-  padding: 0.62rem 1rem;
-  transform: translateY(-4px);
+  padding: 0.65rem 1.05rem;
+  font-size: 1rem;
 }
 @media (hover: hover) and (pointer: fine) {
-  .btn:hover .btn__face {
-    transform: translateY(-9px);
+  .btn:hover {
+    background: var(--petrol-deep);
   }
-  .btn--small:hover .btn__face {
-    transform: translateY(-6px);
+  .btn--clear:hover {
+    background: #0b4a4514;
   }
 }
-.btn:active .btn__face {
-  transform: translateY(-1px);
-  transition-duration: 60ms;
+.btn:active {
+  transform: scale(0.98);
 }
 
 /* Üst çubuk */
 .bar {
   position: fixed;
   z-index: 20;
-  top: max(0.75rem, env(safe-area-inset-top));
-  left: 50%;
-  width: min(100% - 1.5rem, 80rem);
+  inset: 0 0 auto;
   display: flex;
   align-items: center;
   gap: 1.25rem;
-  padding: 0.6rem 0.65rem 0.6rem 1.25rem;
-  border-radius: 1.35rem;
-  background: var(--deep);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 #ffffff26,
-    0 12px 28px -14px #02110fb3;
-  transform: translateX(-50%);
+  padding: max(0.8rem, env(safe-area-inset-top))
+    max(var(--gutter), calc((100vw - 86rem) / 2 + var(--gutter))) 0.8rem;
+  background: #fffffff2;
+  box-shadow: 0 1px 0 var(--line);
 }
 .bar__name {
   margin-right: auto;
-  font-size: 1.12rem;
+  font-size: 1.15rem;
   font-weight: 680;
-  font-stretch: 110%;
   letter-spacing: -0.01em;
   text-decoration: none;
   white-space: nowrap;
@@ -238,12 +209,13 @@ main:focus {
   line-height: 1.2;
   text-decoration: none;
 }
-.bar a[aria-current] {
-  background: #ffffff1f;
+.bar__nav a[aria-current],
+.menu a[aria-current] {
+  background: var(--ground);
 }
 @media (hover: hover) and (pointer: fine) {
   .bar__nav a:hover {
-    background: #ffffff1f;
+    background: var(--ground);
   }
 }
 .bar__toggle {
@@ -254,27 +226,25 @@ main:focus {
   padding: 0;
   border: 0;
   border-radius: 0.75rem;
-  background: #ffffff1f;
+  background: var(--ground);
   color: inherit;
   cursor: pointer;
 }
 .menu {
   position: fixed;
-  inset: 5.4rem 0.75rem auto;
+  inset: 5rem 0.75rem auto;
   width: auto;
   margin: 0;
   padding: 0.75rem;
   border: 0;
-  border-radius: 1.35rem;
-  background: var(--deep);
-  color: #fff;
-  box-shadow:
-    inset 0 1px 0 #ffffff26,
-    0 30px 60px -20px #000c;
+  border-radius: 1rem;
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 24px 60px -20px #07332f66;
   overscroll-behavior: contain;
 }
 .menu::backdrop {
-  background: #02110f99;
+  background: #07332f59;
 }
 .menu a {
   display: block;
@@ -296,16 +266,14 @@ main:focus {
   }
 }
 
-/* Cihazlar: düz görseli kalınlığı olan bir nesneye çeviriyor. */
+/* Cihazlar */
 .device {
   display: block;
   overflow: hidden;
   background: #07100f;
   box-shadow:
-    0 0 0 2px #07100f,
-    0 0 0 5px #b9c4c1,
-    7px 9px 0 4px #5f6e6b,
-    30px 44px 60px -12px #0009;
+    0 0 0 5px #10201e,
+    0 28px 50px -22px #07332f80;
 }
 .device img {
   width: 100%;
@@ -329,17 +297,16 @@ main:focus {
   object-position: top;
 }
 
-/* Dalış. WebGL yoksa alt alta renkli dünyalar; varsa tek sahne, metinler üstünde. */
+/* Dalış. WebGL yoksa alt alta bölümler; varsa tek sahne, metinler üstünde. */
 .dive {
   position: relative;
   overflow-x: clip; /* büyüyerek geçen metin sayfayı yana kaydırmasın */
-  color: #fff;
 }
 .dive__canvas {
   display: none;
 }
 .world {
-  background: var(--world);
+  background: var(--ground);
 }
 .world__in {
   display: grid;
@@ -350,14 +317,13 @@ main:focus {
 }
 .world__text h1,
 .world__text h2 {
-  font-size: clamp(2.5rem, 1.4rem + 4.3vw, 5.4rem);
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  font-size: clamp(2.2rem, 1.5rem + 2.9vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
 }
 .world__text h1 {
-  max-width: 12ch;
-  font-size: clamp(2.45rem, 1.5rem + 3.6vw, 4.9rem);
+  max-width: 14ch;
+  font-size: clamp(2.2rem, 1.5rem + 2.7vw, 4rem);
 }
 .world__text p {
   max-width: 28rem;
@@ -375,8 +341,8 @@ main:focus {
   }
 }
 .gl .dive {
-  height: calc(100lvh + 720vh);
-  background: #0b4a45;
+  height: calc(155lvh + 480vh);
+  background: var(--ground);
 }
 .gl .dive__canvas {
   display: block;
@@ -389,6 +355,11 @@ main:focus {
 }
 .gl .dive__canvas.is-ready {
   opacity: 1;
+}
+/* Son ekranın içinden çıkınca boş zeminde beklemeden sıradaki bölüm geliyor. */
+.gl .dive + .section {
+  position: relative;
+  margin-top: -55lvh;
 }
 .gl .world {
   position: absolute;
@@ -432,69 +403,17 @@ main:focus {
   }
 }
 
-/* Koridor: içeri doğru dizilen çerçeveler, kaydırdıkça yaklaşır. */
-.corridor {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-  perspective: 700px;
-  perspective-origin: 74% 46%;
-  mask-image: linear-gradient(90deg, #0000 48%, #000 74%);
-}
-.foot .corridor {
-  bottom: auto;
-  height: min(44rem, 62%);
-}
-@media (max-width: 46rem) {
-  .corridor {
-    opacity: 0.4;
-  }
-  .foot .corridor {
-    display: none;
-  }
-}
-.corridor span {
-  position: absolute;
-  inset: 4% -4% 4% 42%;
-  border: clamp(10px, 1.5vw, 22px) solid
-    color-mix(in oklab, var(--world), white calc(9% + var(--i) * 6%));
-  border-radius: clamp(2rem, 6vw, 6rem);
-  transform: translateZ(calc(var(--i) * -330px)) rotate(calc(var(--i) * 2.5deg));
-}
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .opening .corridor span {
-      animation: approach linear both;
-      animation-timeline: scroll();
-      animation-range: 0 90vh;
-    }
-    .foot .corridor span {
-      animation: approach linear both;
-      animation-timeline: view();
-    }
-  }
-}
-@keyframes approach {
-  to {
-    transform: translateZ(calc(var(--i) * -330px + 420px)) rotate(calc(var(--i) * 2.5deg));
-  }
-}
 .opening {
-  position: relative;
-  overflow: hidden;
-  background: var(--world);
-  color: #fff;
+  background: var(--ground);
 }
 .opening__text {
-  position: relative;
-  padding-block: clamp(8.5rem, 16vw, 13rem) clamp(4rem, 8vw, 7rem);
+  padding-block: clamp(7.5rem, 12vw, 10.5rem) clamp(3rem, 6vw, 5rem);
 }
 .opening h1 {
-  max-width: 15ch;
-  font-size: clamp(2.5rem, 1.4rem + 4.4vw, 5.6rem);
-  font-stretch: 112%;
-  line-height: 1;
-  letter-spacing: -0.03em;
+  max-width: 20ch;
+  font-size: clamp(2.2rem, 1.5rem + 2.9vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
 }
 .opening .lede {
   margin-top: 1.5rem;
@@ -514,37 +433,28 @@ main:focus {
   opacity: 0.6;
 }
 
-/* Oyuk: işin durduğu, duvara gömülü göz. */
+/* İşin üzerinde durduğu sade zemin */
 .niche {
   display: grid;
   place-items: center;
   overflow: hidden;
-  padding: clamp(1.75rem, 5vw, 4rem);
-  border-radius: clamp(1.4rem, 3vw, 2.4rem);
-  background:
-    radial-gradient(
-      90% 80% at 50% 25%,
-      color-mix(in oklab, var(--world), #ffe2b0 30%),
-      transparent
-    ),
-    var(--world);
-  box-shadow:
-    inset 0 18px 34px -10px #0009,
-    inset 12px 0 26px -14px #0007,
-    inset 0 -2px 0 #ffffff40;
-  perspective: 1100px;
+  padding: clamp(1.5rem, 4vw, 3.25rem);
+  border-radius: 1.25rem;
+  background: var(--ground);
+}
+.section--tint .niche {
+  background: #fff;
 }
 .niche .device {
   width: 100%;
-  transform: rotateY(-20deg) rotateX(5deg);
-  transition: transform 600ms var(--ease);
+  transition: transform 400ms var(--ease);
 }
 .niche .device--phone {
-  width: min(15rem, 62%);
+  width: min(14rem, 60%);
 }
 @media (hover: hover) and (pointer: fine) {
   a:hover .niche .device {
-    transform: translateZ(70px);
+    transform: translateY(-6px);
   }
 }
 .works {
@@ -618,7 +528,7 @@ main:focus {
   margin-top: 0.45rem;
 }
 .service li::marker {
-  color: var(--sun-edge);
+  color: var(--petrol);
 }
 @media (min-width: 62rem) {
   .service--web {
@@ -638,19 +548,12 @@ main:focus {
   gap: 2.75rem 2rem;
 }
 .steps__key {
-  display: grid;
-  place-items: center;
-  width: 4.2rem;
-  height: 4.2rem;
-  margin-bottom: 1.6rem;
-  border-radius: 1.2rem;
-  background: linear-gradient(#fff3, #fff0 55%), var(--sun);
-  color: #241400;
-  font-size: 1.9rem;
-  font-weight: 700;
-  box-shadow:
-    inset 0 1px 0 #fff8,
-    0 8px 0 var(--sun-edge);
+  display: block;
+  margin-bottom: 0.9rem;
+  color: var(--petrol);
+  font-size: 2.6rem;
+  font-weight: 640;
+  line-height: 1;
 }
 .steps h3,
 .principles h3 {
@@ -660,7 +563,7 @@ main:focus {
 .principles p {
   margin-top: 0.7rem;
   max-width: 30rem;
-  color: #d5e3df;
+  color: var(--ink-soft);
 }
 .principles {
   display: grid;
@@ -675,15 +578,6 @@ main:focus {
 @media (min-width: 70rem) {
   .steps {
     grid-template-columns: repeat(4, 1fr);
-  }
-  .steps li:nth-child(2) {
-    margin-top: 3rem;
-  }
-  .steps li:nth-child(3) {
-    margin-top: 6rem;
-  }
-  .steps li:nth-child(4) {
-    margin-top: 9rem;
   }
 }
 
@@ -716,21 +610,17 @@ main:focus {
 
 /* Sorular */
 .faq {
-  display: grid;
-  gap: 0.75rem;
+  border-top: 1px solid var(--line);
 }
 .faq details {
-  border-radius: 1.25rem;
-  background: var(--mist-lit);
-  box-shadow: 0 5px 0 #c3d1cc;
+  border-bottom: 1px solid var(--line);
 }
 .faq summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1.15rem 1.15rem 1.15rem 1.5rem;
-  border-radius: 1.25rem;
+  padding-block: 1.3rem;
   cursor: pointer;
   list-style: none;
 }
@@ -746,13 +636,7 @@ main:focus {
 .faq__key {
   display: grid;
   flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 0.75rem;
-  background: var(--sun);
-  color: #241400;
-  box-shadow: 0 4px 0 var(--sun-edge);
+  color: var(--petrol);
 }
 .faq__key svg {
   transition: transform 220ms var(--ease);
@@ -762,7 +646,8 @@ main:focus {
 }
 .faq p {
   max-width: 42rem;
-  padding: 0 1.5rem 1.5rem;
+  padding-bottom: 1.6rem;
+  color: var(--ink-soft);
 }
 
 /* Uzun metin */
@@ -799,12 +684,12 @@ main:focus {
   margin-top: 0.5em;
 }
 .prose li::marker {
-  color: var(--sun-edge);
+  color: var(--petrol);
   font-weight: 700;
 }
 .prose a {
   font-weight: 560;
-  text-decoration-color: var(--sun-edge);
+  text-decoration-color: var(--petrol);
 }
 .prose table {
   display: block;
@@ -814,7 +699,7 @@ main:focus {
 .prose th,
 .prose td {
   padding: 0.7rem 1rem 0.7rem 0;
-  border-bottom: 1px solid #b7c7c2;
+  border-bottom: 1px solid var(--line);
   text-align: left;
   vertical-align: top;
 }
@@ -827,7 +712,7 @@ main:focus {
 /* Proje sayfası */
 .showcase {
   overflow: hidden;
-  background: linear-gradient(var(--world) 62%, var(--mist) 62%);
+  background: linear-gradient(var(--ground) 62%, var(--page) 62%);
 }
 .showcase__in {
   position: relative;
@@ -836,7 +721,6 @@ main:focus {
   align-items: flex-end;
   gap: clamp(0.75rem, 4vw, 3.5rem);
   padding-block: 1.5rem 6.5rem;
-  perspective: 1400px;
 }
 .showcase__in--android .showcase__main {
   width: min(19rem, 46vw);
@@ -847,12 +731,6 @@ main:focus {
 .showcase__left,
 .showcase__right {
   width: min(15rem, 27vw);
-}
-.showcase__left {
-  transform: rotateY(28deg);
-}
-.showcase__right {
-  transform: rotateY(-28deg);
 }
 .showcase__front {
   position: absolute;
@@ -913,41 +791,30 @@ main:focus {
   display: block;
 }
 .next strong {
-  font-size: clamp(2.2rem, 1.4rem + 3.4vw, 4.4rem);
-  font-stretch: 110%;
+  font-size: clamp(1.9rem, 1.4rem + 2vw, 3.1rem);
   font-weight: 640;
   line-height: 1.05;
   letter-spacing: -0.03em;
-}
-.next .btn__face {
-  display: block;
 }
 
 /* Yazılar */
 .posts {
   display: grid;
-  gap: 1.25rem;
 }
 .posts a {
   display: grid;
   gap: 0.75rem 3rem;
-  padding: clamp(1.5rem, 4vw, 3rem);
-  border-radius: clamp(1.4rem, 3vw, 2.2rem);
-  background: var(--mist-lit);
-  box-shadow: 0 7px 0 #c3d1cc;
+  padding-block: clamp(1.75rem, 3.5vw, 2.75rem);
+  border-bottom: 1px solid var(--line);
   text-decoration: none;
-  transition: transform 220ms var(--ease);
 }
 @media (hover: hover) and (pointer: fine) {
-  .posts a:hover {
-    transform: translateY(-5px);
+  .posts a:hover h2 {
+    color: var(--petrol);
   }
 }
-.posts a:active {
-  transform: translateY(3px);
-}
 .posts h2 {
-  font-size: clamp(1.6rem, 1.2rem + 1.9vw, 2.9rem);
+  font-size: clamp(1.5rem, 1.25rem + 1vw, 2.1rem);
 }
 .posts time {
   color: var(--ink-soft);
@@ -985,7 +852,7 @@ main:focus {
   line-height: 1.25;
   letter-spacing: -0.02em;
   overflow-wrap: anywhere;
-  text-decoration-color: var(--sun-edge);
+  text-decoration-color: var(--petrol);
 }
 .channels p {
   color: var(--ink-soft);
@@ -993,9 +860,8 @@ main:focus {
 .brief {
   align-self: start;
   padding: clamp(1.6rem, 4vw, 3rem);
-  border-radius: clamp(1.4rem, 3vw, 2.2rem);
-  background: var(--petrol);
-  color: #fff;
+  border-radius: 1.25rem;
+  background: var(--ground);
 }
 .brief h2 {
   font-size: clamp(1.6rem, 1.3rem + 1.2vw, 2.2rem);
@@ -1015,23 +881,30 @@ main:focus {
 
 /* Alt bölüm */
 .foot__world {
-  --world: var(--deep);
-  position: relative;
-  overflow: hidden;
-  background: var(--deep);
+  background: var(--petrol-deep);
   color: #fff;
 }
 .foot__in {
-  position: relative;
   padding-block: var(--space) 2.5rem;
 }
 .foot__say {
-  max-width: 11ch;
-  font-size: clamp(2.7rem, 1.4rem + 5.4vw, 6.6rem);
-  font-stretch: 112%;
+  max-width: 16ch;
+  font-size: clamp(2.2rem, 1.5rem + 2.9vw, 4.2rem);
   font-weight: 640;
-  line-height: 0.98;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+}
+.foot .btn {
+  border-color: #fff;
+  background: #fff;
+  color: var(--petrol-deep);
+}
+.foot .btn--clear {
+  background: transparent;
+  color: #fff;
+}
+.foot :focus-visible {
+  outline-color: #fff;
 }
 .foot__grid {
   display: grid;

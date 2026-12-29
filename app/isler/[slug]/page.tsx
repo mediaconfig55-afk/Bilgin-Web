@@ -1,11 +1,9 @@
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { Button, Device, JsonLd, Opening, Prose, Shot } from "@/components/ui";
 import { getWork, getWorkById, kindLabel, statusLabel } from "@/lib/content";
 import { breadcrumbNode, graph, personNode, webPageNode, workNode } from "@/lib/schema";
 import { pageMeta } from "@/lib/seo";
 import { absoluteUrl, whatsappUrl } from "@/lib/site";
-import { workColors } from "@/lib/worlds";
 
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
@@ -34,7 +32,6 @@ export default async function WorkPage({ params }: Props) {
   const d = work.data;
   const app = d.kind === "android";
   const path = `/isler/${slug}/`;
-  const color = workColors[slug];
   const crumbs = [
     { name: "Ana sayfa", href: "/" },
     { name: "İşler", href: "/isler/" },
@@ -66,7 +63,7 @@ export default async function WorkPage({ params }: Props) {
           personNode(),
         )}
       />
-      <Opening crumbs={crumbs} title={d.title} lede={d.tagline} color={color}>
+      <Opening crumbs={crumbs} title={d.title} lede={d.tagline}>
         {d.playUrl && <Button href={d.playUrl}>Google Play’de aç</Button>}
         {d.liveUrl && <Button href={d.liveUrl}>Siteyi aç</Button>}
         {d.links?.map((l) => (
@@ -76,7 +73,7 @@ export default async function WorkPage({ params }: Props) {
         ))}
       </Opening>
 
-      <div className="showcase" style={{ "--world": color } as CSSProperties}>
+      <div className="showcase">
         <div className={`wrap showcase__in showcase__in--${d.kind}`}>
           {beside[0] && (
             <div className="showcase__left">

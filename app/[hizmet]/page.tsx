@@ -14,10 +14,6 @@ import { pageMeta } from "@/lib/seo";
 import { whatsappUrl } from "@/lib/site";
 
 type Props = { params: Promise<{ hizmet: string }> };
-const colors: Record<string, string> = {
-  "web-sitesi-tasarimi": "#6b1f36",
-  "android-uygulama-gelistirme": "#87390f",
-};
 
 export const dynamicParams = false;
 export const generateStaticParams = () => serviceIds.map((hizmet) => ({ hizmet }));
@@ -53,7 +49,7 @@ export default async function ServicePage({ params }: Props) {
           faqNode(path, d.faqs),
         )}
       />
-      <Opening crumbs={crumbs} title={d.heading} lede={d.lede} color={colors[hizmet]}>
+      <Opening crumbs={crumbs} title={d.heading} lede={d.lede}>
         <Button href={whatsappUrl(d.message)}>WhatsApp’tan yaz</Button>
         <Button href="#ornekler" tone="clear">
           Örnekleri gör
@@ -74,7 +70,7 @@ export default async function ServicePage({ params }: Props) {
         </aside>
         <Prose html={html} />
       </div>
-      <section className="section section--night" id="ornekler" aria-labelledby="ornek">
+      <section className="section section--tint" id="ornekler" aria-labelledby="ornek">
         <div className="wrap">
           <h2 id="ornek" className="title">
             {d.workTitle}

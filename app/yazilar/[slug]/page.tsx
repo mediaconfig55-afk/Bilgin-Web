@@ -56,7 +56,6 @@ export default async function PostPage({ params }: Props) {
       <Opening
         crumbs={crumbs}
         title={d.title}
-        color="#3d4f16"
         lede={
           <>
             Yazan <Link href="/hakkimda/">{site.name}</Link>,{" "}

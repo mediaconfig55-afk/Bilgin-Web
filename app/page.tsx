@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Dive } from "@/components/Dive";
 import { Button, Device, Faq, JsonLd, WorkGrid } from "@/components/ui";
@@ -26,7 +25,6 @@ const services = [
     ],
     link: "Web sitesi tasarımını incele",
     work: "defne-organizasyon",
-    color: "#6b1f36",
   },
   {
     href: "/android-uygulama-gelistirme/",
@@ -40,7 +38,6 @@ const services = [
     ],
     link: "Uygulama sürecini incele",
     work: "finans",
-    color: "#87390f",
   },
 ];
 
@@ -98,12 +95,7 @@ export default function Home() {
         {worlds.map((world, index) => {
           const work = getWorkById(world.id);
           return (
-            <section
-              key={world.id}
-              className="world"
-              style={{ "--world": world.color } as CSSProperties}
-              aria-labelledby={`dunya-${world.id}`}
-            >
+            <section key={world.id} className="world" aria-labelledby={`dunya-${world.id}`}>
               <div className="world__view">
                 <div className="wrap world__in">
                   <div className="world__text" data-caption>
@@ -151,7 +143,7 @@ export default function Home() {
           <div className="services">
             {services.map((s) => (
               <article key={s.name} className={`service service--${getWorkById(s.work).data.kind}`}>
-                <div className="niche niche--deep" style={{ "--world": s.color } as CSSProperties}>
+                <div className="niche">
                   <Device work={getWorkById(s.work)} sizes="(min-width: 62rem) 36rem, 84vw" />
                 </div>
                 <div>
@@ -172,7 +164,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section section--night" aria-labelledby="surec">
+      <section className="section section--tint" aria-labelledby="surec">
         <div className="wrap">
           <h2 id="surec" className="title">
             Dört adımda yayındasın
@@ -201,7 +193,7 @@ export default function Home() {
               Bütün işleri gör
             </Link>
           </div>
-          <WorkGrid items={["ikon-klima", "majka-artisan"].map(getWorkById)} />
+          <WorkGrid items={["ikon-klima", "dijital-davetiye"].map(getWorkById)} />
         </div>
       </section>
 

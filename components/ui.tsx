@@ -1,9 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { imageSize, type Work } from "@/lib/content";
 import type { Crumb, FaqItem, JsonLd as Json } from "@/lib/schema";
-import { workColors } from "@/lib/worlds";
 
 export function JsonLd({ data }: { data: Json }) {
   return (
@@ -14,25 +13,24 @@ export function JsonLd({ data }: { data: Json }) {
   );
 }
 
-/** Kabartma tuş. Basınca yüzeyi yuvasına iniyor. */
+/** Düz buton: dolu olan asıl eylem, çerçeveli olan ikincil. */
 export function Button({
   href,
   children,
-  tone = "sun",
+  tone = "solid",
 }: {
   href: string;
   children: ReactNode;
-  tone?: "sun" | "clear";
+  tone?: "solid" | "clear";
 }) {
   const className = `btn btn--${tone}`;
-  const face = <span className="btn__face">{children}</span>;
   return href.startsWith("/") ? (
     <Link className={className} href={href}>
-      {face}
+      {children}
     </Link>
   ) : (
     <a className={className} href={href}>
-      {face}
+      {children}
     </a>
   );
 }
@@ -55,27 +53,20 @@ export function Crumbs({ items }: { items: Crumb[] }) {
   );
 }
 
-/** İç sayfaların açılışı: başlığın arkasında içeri doğru uzanan çerçeveler. */
+/** İç sayfaların açılışı. */
 export function Opening({
   crumbs,
   title,
   lede,
-  color = "#0b4a45",
   children,
 }: {
   crumbs: Crumb[];
   title: string;
   lede?: ReactNode;
-  color?: string;
   children?: ReactNode;
 }) {
   return (
-    <header className="opening" style={{ "--world": color } as CSSProperties}>
-      <div className="corridor" aria-hidden="true">
-        {[0, 1, 2, 3, 4, 5].map((i) => (
-          <span key={i} style={{ "--i": i } as CSSProperties} />
-        ))}
-      </div>
+    <header className="opening">
       <div className="wrap opening__text">
         <Crumbs items={crumbs} />
         <h1>{title}</h1>
@@ -132,7 +123,7 @@ export function WorkGrid({ items }: { items: Work[] }) {
       {items.map((work) => (
         <li key={work.id} className={`works__item works__item--${work.data.kind}`}>
           <Link href={`/isler/${work.id}/`}>
-            <span className="niche" style={{ "--world": workColors[work.id] } as CSSProperties}>
+            <span className="niche">
               <Device
                 work={work}
                 sizes={

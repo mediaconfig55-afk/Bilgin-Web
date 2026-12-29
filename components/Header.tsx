@@ -32,8 +32,8 @@ export function Header() {
       <nav className="bar__nav" aria-label="Ana menü">
         <ul role="list">{links}</ul>
       </nav>
-      <a className="btn btn--sun btn--small" href={whatsappUrl()}>
-        <span className="btn__face">WhatsApp</span>
+      <a className="btn btn--solid btn--small" href={whatsappUrl()}>
+        WhatsApp
       </a>
       <button className="bar__toggle" type="button" popoverTarget="menu" aria-label="Menüyü aç">
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">

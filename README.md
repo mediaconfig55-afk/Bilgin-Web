@@ -26,11 +26,11 @@ Anlamıyorsa o cümle siteye girmez.
 
 `content/work/` içine bir `.md` dosyası aç; alanlar `lib/content.ts` içindeki `WorkData`'da
 tanımlı, `order` sıralamayı belirliyor (küçük olan önce). Görselleri `public/work/<proje>/`
-altına koy. Projenin zemin rengini `lib/worlds.ts` içindeki `workColors`'a ekle.
+altına koy.
 
 Projenin ana sayfadaki dalışa da girmesi için `scripts/make-textures.mjs` ile ekran dokusunu
 üret (`npm run textures`) ve `lib/worlds.ts` içindeki `worlds` listesine ekle. `app/globals.css`
-içindeki `.gl .dive` yüksekliği dünya başına 180vh hesabıyla yazıldı; onu da büyüt.
+içindeki `.gl .dive` yüksekliği dünya başına 160vh hesabıyla yazıldı; onu da büyüt.
 
 ## Yeni yazı eklemek
 

@@ -4,7 +4,7 @@ import { writeFile } from "node:fs/promises";
 import { Resvg } from "@resvg/resvg-js";
 
 const STAGE = "#0b4a45";
-const PAPER = "#ffb454";
+const PAPER = "#ffffff";
 
 /** Petrol yeşili zeminde "E": bir gövde ve üç kol. scale, harfin kareye oranı. */
 function svgFor({ size, radius, scale }) {

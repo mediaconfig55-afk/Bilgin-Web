@@ -66,7 +66,7 @@ export default function About() {
           </p>
         </div>
       </div>
-      <section className="section section--night" aria-labelledby="ilke">
+      <section className="section section--tint" aria-labelledby="ilke">
         <div className="wrap">
           <h2 id="ilke" className="title">
             Nasıl çalışırım

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type ReactNode } from "react";
+import { outro } from "@/lib/worlds";
 
 /** Sahneyi, sayfanın metni göründükten sonra yükler. WebGL yoksa düz görseller kalır. */
 export function Dive({ children }: { children: ReactNode }) {
@@ -21,7 +22,7 @@ export function Dive({ children }: { children: ReactNode }) {
     const onFocus = (event: FocusEvent) => {
       const index = captions.findIndex((c) => c.contains(event.target as Node));
       if (index < 0 || Number(captions[index].style.opacity || 1) > 0.6) return;
-      const scale = (element.offsetHeight - innerHeight) / captions.length;
+      const scale = (element.offsetHeight - innerHeight * (1 + outro)) / captions.length;
       scrollTo({ top: element.offsetTop + scale * (index + (index ? 0.38 : 0)), behavior: "auto" });
     };
     element.addEventListener("focusin", onFocus);

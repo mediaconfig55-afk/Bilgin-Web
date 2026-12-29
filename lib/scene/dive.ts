@@ -5,8 +5,8 @@
 // ardındaki dünya açılıyor; kamera ekranı geçince o dünya "içinde bulunulan" oluyor.
 import * as THREE from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
-import { beat, surface, worlds, type World } from "../worlds";
-import { createDevice, createProp, frameGeometry, type Device } from "./parts";
+import { beat, ground, outro, worlds, type World } from "../worlds";
+import { createDevice, type Device } from "./parts";
 
 const SPACING = 17; // iki cihaz arasındaki mesafe
 const NEAR = 0.05;
@@ -14,17 +14,7 @@ const FOV = 35;
 
 interface Stage {
   scene: THREE.Scene;
-  color: THREE.Color;
-  glow: THREE.Color;
   device?: Device;
-  floaters: {
-    mesh: THREE.Object3D;
-    x: number;
-    y: number;
-    shift: number;
-    spin: THREE.Vector3;
-    phase: number;
-  }[];
   materials: THREE.Material[];
 }
 
@@ -39,13 +29,6 @@ export interface DiveOptions {
 const clamp = (v: number, lo = 0, hi = 1) => Math.min(hi, Math.max(lo, v));
 const smooth = (v: number) => v * v * (3 - 2 * v);
 const span = (v: number, a: number, b: number) => clamp((v - a) / (b - a));
-
-function random(seed: number) {
-  return () => {
-    seed = (seed * 16807) % 2147483647;
-    return seed / 2147483647;
-  };
-}
 
 /** Sayfayı kilitlememek için ağır adımların arasında tarayıcıya sıra veriyor. */
 const pause = () => new Promise<void>((resolve) => setTimeout(resolve));
@@ -77,8 +60,8 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
       depthTest: false,
       depthWrite: false,
       uniforms: {
-        base: { value: new THREE.Color() },
-        glow: { value: new THREE.Color() },
+        base: { value: new THREE.Color(ground.base) },
+        glow: { value: new THREE.Color(ground.light) },
         center: { value: new THREE.Vector2() },
         aspect: { value: 1 },
       },
@@ -101,76 +84,19 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
   backdropScene.add(backdrop);
   const uniforms = backdrop.material.uniforms;
 
-  const rib = frameGeometry(9.6, 6.6, 1.15, 0.24, 0.16, 0.05);
-  const ribTall = frameGeometry(4.5, 7.6, 0.9, 0.2, 0.16, 0.05);
-  const ribs: THREE.Mesh[] = [];
-
   const buildStage = (world: World | null, index: number): Stage => {
     const scene = new THREE.Scene();
-    const color = new THREE.Color(world?.color ?? surface);
-    const light = !world;
-    const glow = new THREE.Color(world?.glow ?? "#ffffff");
-    scene.fog = new THREE.Fog(color, 9, 30);
     scene.environment = environment;
-    scene.environmentIntensity = light ? 0.9 : 0.5;
+    scene.environmentIntensity = 0.75;
+    const sun = new THREE.DirectionalLight("#ffffff", 2.2);
+    sun.position.set(4, 6, 7);
+    scene.add(sun);
 
-    const sun = new THREE.DirectionalLight("#ffd9a0", light ? 1.4 : 3);
-    sun.position.set(5, 6, 7);
-    const sky = new THREE.DirectionalLight("#cfe8ff", 0.9);
-    sky.position.set(-6, -2, 3);
-    scene.add(sun, sky);
-
-    const z = -index * SPACING;
-    const ribMaterial = new THREE.MeshStandardMaterial({
-      color: color.clone().lerp(new THREE.Color("#ffffff"), light ? 0.55 : 0.03),
-      roughness: 0.5,
-      envMap: environment,
-      envMapIntensity: light ? 0.9 : 0.35,
-    });
-    for (let i = 0; i < 11; i++) {
-      const offset = light ? 12 - i * 3 : 12.4 - i * 3.1;
-      // Cihazın durduğu düzlemde kaburga yok; ekranı kesmesin.
-      if (!light && Math.abs(offset) < 1.2) continue;
-      if (index === 0 && offset > 7) continue;
-      const mesh = new THREE.Mesh(rib, ribMaterial);
-      mesh.position.z = z + offset;
-      mesh.rotation.z = (i - 5) * 0.035;
-      ribs.push(mesh);
-      scene.add(mesh);
-    }
-
-    const floaters: Stage["floaters"] = [];
     let device: Device | undefined;
     if (world) {
       device = createDevice(world.device);
-      device.group.position.z = z;
+      device.group.position.z = -index * SPACING;
       scene.add(device.group);
-
-      const rnd = random(index * 977 + 41);
-      const count = 9;
-      for (let i = 0; i < count; i++) {
-        const mesh = createProp(world.prop, world.props);
-        const angle = (i / count) * Math.PI * 2 + rnd() * 0.5;
-        const depth = i % 3 === 0 ? 2 + rnd() * 2.4 : -1.5 - rnd() * 9;
-        const reach = depth > 0 ? 2.1 : 2.7;
-        mesh.position.set(
-          Math.cos(angle) * reach * 1.25,
-          Math.sin(angle) * reach * 0.86,
-          z + depth,
-        );
-        mesh.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3);
-        mesh.scale.setScalar(depth > 0 ? 0.5 + rnd() * 0.25 : 0.8 + rnd() * 0.7);
-        scene.add(mesh);
-        floaters.push({
-          mesh,
-          x: mesh.position.x,
-          y: mesh.position.y,
-          // Metin soldayken soldaki nesneler yoldan çekiliyor, dalarken yerine dönüyor.
-          shift: mesh.position.x > 0.6 ? 0 : depth > 0 ? -6 : 1.7,
-          spin: new THREE.Vector3(rnd() - 0.5, rnd() - 0.5, 0).multiplyScalar(0.7),
-          phase: rnd() * 6,
-        });
-      }
     }
 
     const materials = new Set<THREE.Material>();
@@ -179,7 +105,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
         materials.add(object.material as THREE.Material);
       }
     });
-    return { scene, color, glow, device, floaters, materials: [...materials] };
+    return { scene, device, materials: [...materials] };
   };
   const stages: Stage[] = [];
   for (const [index, world] of [...worlds, null].entries()) {
@@ -224,7 +150,6 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    for (const mesh of ribs) mesh.geometry = wide ? rib : ribTall;
     // Cihaz, metne yer bırakacak kadar uzakta duruyor.
     const half = Math.tan((FOV * Math.PI) / 360);
     restAt = worlds.map((world) => {
@@ -233,7 +158,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
       const h = phone ? 4.3 : 3.5;
       return Math.max(
         h / 2 / half / (wide ? (phone ? 0.8 : 0.62) : 0.5),
-        w / 2 / (half * camera.aspect) / (wide ? 0.44 : phone ? 0.62 : 0.86),
+        w / 2 / (half * camera.aspect) / (wide ? 0.4 : phone ? 0.62 : 0.86),
       );
     });
     invalidate();
@@ -241,7 +166,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
 
   const progress = () => {
     const box = track.getBoundingClientRect();
-    return clamp(-box.top / Math.max(1, box.height - innerHeight)) * worlds.length;
+    return clamp(-box.top / Math.max(1, box.height - innerHeight * (1 + outro))) * worlds.length;
   };
 
   let current = progress();
@@ -274,7 +199,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
     const aside = settle * enter;
     const half = Math.tan((FOV * Math.PI) / 360) * distance;
     camera.position.set(
-      wide ? -aside * half * camera.aspect * 0.42 : 0,
+      wide ? -aside * half * camera.aspect * (worlds[index].device === "pane" ? 0.5 : 0.42) : 0,
       wide
         ? 0
         : aside * half * (index === 0 ? 0.74 : worlds[index].device === "phone" ? 0.56 : 0.34),
@@ -301,9 +226,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
     });
   };
 
-  const paintBackdrop = (stage: Stage, inside: boolean, own: boolean) => {
-    uniforms.base.value.copy(stage.color);
-    uniforms.glow.value.copy(stage.glow);
+  const paintBackdrop = (inside: boolean, own: boolean) => {
     uniforms.center.value.set(own ? projected.x : 0, own ? projected.y : 0);
     confine([backdrop.material], inside);
     renderer.render(backdropScene, camera);
@@ -325,25 +248,15 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
     void loadTexture(index);
     void loadTexture(index + 1);
 
-    const time = reduced ? 0 : now / 1000;
     const here = stages[index];
     const next = stages[index + 1];
     const device = here.device!;
     device.group.rotation.set(
-      aside * (0.05 + pointer.y * 0.1),
-      aside * ((wide ? -0.42 : -0.3) + pointer.x * 0.16),
-      aside * 0.035,
+      aside * pointer.y * 0.05,
+      aside * ((wide ? -0.2 : -0.12) + pointer.x * 0.08),
+      0,
     );
-    device.group.position.y = aside * Math.sin(time * 0.8) * 0.045;
 
-    for (const stage of [here, next]) {
-      for (const item of stage.floaters) {
-        item.mesh.position.x = item.x + (stage === here && wide ? aside * item.shift : 0);
-        item.mesh.position.y = item.y + Math.sin(time * 0.7 + item.phase) * 0.1;
-        item.mesh.rotation.x += item.spin.x * dt * Number(!reduced);
-        item.mesh.rotation.y += item.spin.y * dt * Number(!reduced);
-      }
-    }
     if (next.device) next.device.group.rotation.set(0, 0, 0);
     camera.updateMatrixWorld();
 
@@ -358,7 +271,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
     if (crossed) {
       confine(next.materials, false);
       if (next.device) next.device.mask.visible = false;
-      paintBackdrop(next, false, false);
+      paintBackdrop(false, false);
       renderer.clearDepth();
       renderer.render(next.scene, camera);
     } else {
@@ -366,7 +279,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
       confine(here.materials, false);
       device.mask.visible = true;
       device.screen.visible = false;
-      paintBackdrop(here, false, true);
+      paintBackdrop(false, true);
       renderer.render(here.scene, camera);
       device.screen.visible = true;
 
@@ -378,7 +291,7 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
         confine(next.materials, true);
         if (next.device) next.device.mask.visible = false;
         renderer.clearDepth();
-        paintBackdrop(next, true, false);
+        paintBackdrop(true, false);
         renderer.render(next.scene, camera);
       }
 
@@ -453,8 +366,6 @@ export async function createDive({ canvas, track, captions, reduced, onReady }: 
       stage.device?.screen.material.map?.dispose();
       stage.materials.forEach((material) => material.dispose());
     }
-    rib.dispose();
-    ribTall.dispose();
     environment.dispose();
     renderer.dispose();
   };

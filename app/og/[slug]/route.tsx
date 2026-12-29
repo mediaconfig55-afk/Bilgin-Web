@@ -3,12 +3,10 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { getPosts, getService, getWork, serviceIds } from "@/lib/content";
-import { workColors } from "@/lib/worlds";
 
 interface Card {
   title: string;
   subtitle: string;
-  color?: string;
 }
 
 const cards = (): Record<string, Card> => ({
@@ -23,7 +21,6 @@ const cards = (): Record<string, Card> => ({
   yazilar: {
     title: "Yaptırmadan önce oku",
     subtitle: "Web sitesi ve uygulama yaptırma rehberi",
-    color: "#3d4f16",
   },
   hakkimda: { title: "Emre Bilgin", subtitle: "Samsun’da web ve Android geliştirici" },
   iletisim: {
@@ -38,16 +35,10 @@ const cards = (): Record<string, Card> => ({
     ]),
   ),
   ...Object.fromEntries(
-    getWork().map((w) => [
-      w.id,
-      { title: w.data.title, subtitle: w.data.short, color: workColors[w.id] },
-    ]),
+    getWork().map((w) => [w.id, { title: w.data.title, subtitle: w.data.short }]),
   ),
   ...Object.fromEntries(
-    getPosts().map((p) => [
-      p.id,
-      { title: p.data.title, subtitle: "Emre Bilgin’in yazısı", color: "#3d4f16" },
-    ]),
+    getPosts().map((p) => [p.id, { title: p.data.title, subtitle: "Emre Bilgin’in yazısı" }]),
   ),
 });
 
@@ -59,7 +50,6 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
   const card = cards()[(await params).slug];
   const font = (name: string) => readFile(join(process.cwd(), "assets/og", name));
   const [regular, bold] = await Promise.all([font("plex-sans-400.ttf"), font("plex-sans-600.ttf")]);
-  const color = card.color ?? "#0b4a45";
 
   return new ImageResponse(
     <div
@@ -68,43 +58,18 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
         height: "100%",
         display: "flex",
         position: "relative",
-        backgroundColor: color,
+        backgroundColor: "#0b4a45",
         color: "#fff",
         fontFamily: "Plex",
       }}
     >
-      {[0, 1, 2, 3].map((i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: 520 + i * 75,
-            top: 40 + i * 62,
-            width: 640 - i * 150,
-            height: 550 - i * 124,
-            borderRadius: 60 - i * 12,
-            border: `${12 - i * 2}px solid rgba(255,255,255,${0.09 + i * 0.05})`,
-          }}
-        />
-      ))}
-      <div
-        style={{
-          position: "absolute",
-          left: 803,
-          top: 262,
-          width: 74,
-          height: 106,
-          borderRadius: 14,
-          backgroundColor: "#ffb454",
-        }}
-      />
       <div
         style={{
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: 72,
-          width: 860,
+          width: 1100,
         }}
       >
         <div style={{ fontSize: 32, fontWeight: 600 }}>Emre Bilgin</div>
@@ -115,12 +80,12 @@ export async function GET(_: Request, { params }: { params: Promise<{ slug: stri
               fontWeight: 600,
               lineHeight: 1.05,
               letterSpacing: -2,
-              width: 660,
+              width: 1000,
             }}
           >
             {card.title}
           </div>
-          <div style={{ marginTop: 24, fontSize: 29, width: 640 }}>{card.subtitle}</div>
+          <div style={{ marginTop: 24, fontSize: 29, width: 900 }}>{card.subtitle}</div>
         </div>
       </div>
     </div>,

@@ -38,7 +38,6 @@ export default function Posts() {
         crumbs={crumbs}
         title="Yaptırmadan önce oku"
         lede="Web sitesi ya da uygulama yaptırmayı düşünen işletme sahipleri için, teknik terim kullanmadan yazdım."
-        color="#3d4f16"
       />
       <ul className="wrap section posts" role="list">
         {posts.map((p) => (
